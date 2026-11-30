@@ -12,10 +12,13 @@ dependencies = [
     "llama-index-embeddings-ollama>=0.11.0",
     "llama-index-readers-file>=0.8.0",
     "llama-index-vector-stores-postgres>=0.10.0",
+    "open-clip-torch>=4.2.2",
     "pgvector>=0.5.1",
+    "pillow>=13.0.0",
     "psycopg[binary]>=3.3.9",
     "pymupdf>=2.2",
     "python-dotenv>=1.2.4",
+    "torch>=2.15.0",
 ]
 
 [project.scripts]
