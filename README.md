@@ -8,7 +8,7 @@ Assistant documentaire pour techniciens de maintenance : RAG agentique multimoda
 ## Progression (Étape 1 : RAG agentique multimodal)
 - [x] Étape 0 : Initialisation du projet
 - [x] Étape 1 : PostgreSQL + pgvector (Docker)
-- [ ] Étape 2 : Sélection du document PDF
+- [x] Étape 2 : Sélection du document PDF
 - [ ] Étape 3 : Extraction avec LlamaIndex (texte, images, tableaux)
 - [ ] Étape 4 : Embeddings open source + indexation dans PGVector
 - [ ] Étape 5 : Images (CLIP + descriptions textuelles indexées)
@@ -19,3 +19,5 @@ Assistant documentaire pour techniciens de maintenance : RAG agentique multimoda
 
 ## Installation
     uv sync
+## Document de test
+`data/attention_is_all_you_need.pdf` : article « Attention Is All You Need » (texte, figures, tableaux).
