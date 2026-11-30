@@ -7,7 +7,7 @@ Assistant documentaire pour techniciens de maintenance : RAG agentique multimoda
 
 ## Progression (Étape 1 : RAG agentique multimodal)
 - [x] Étape 0 : Initialisation du projet
-- [ ] Étape 1 : PostgreSQL + pgvector (Docker)
+- [x] Étape 1 : PostgreSQL + pgvector (Docker)
 - [ ] Étape 2 : Sélection du document PDF
 - [ ] Étape 3 : Extraction avec LlamaIndex (texte, images, tableaux)
 - [ ] Étape 4 : Embeddings open source + indexation dans PGVector
