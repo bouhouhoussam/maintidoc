@@ -10,7 +10,7 @@ Assistant documentaire pour techniciens de maintenance : RAG agentique multimoda
 - [x] Étape 1 : PostgreSQL + pgvector (Docker)
 - [x] Étape 2 : Sélection du document PDF
 - [x] Étape 3 : Extraction avec LlamaIndex (texte, images, tableaux)
-- [ ] Étape 4 : Embeddings open source + indexation dans PGVector
+- [x] Étape 4 : Embeddings open source + indexation dans PGVector
 - [ ] Étape 5 : Images (CLIP + descriptions textuelles indexées)
 - [ ] Étape 6 : Pipeline RAG avec Qwen (Ollama)
 - [ ] Étape 7 : Interface Streamlit
