@@ -18,6 +18,7 @@ dependencies = [
     "psycopg[binary]>=3.3.9",
     "pymupdf>=2.2",
     "python-dotenv>=1.2.4",
+    "streamlit>=1.68.0",
     "torch>=2.15.0",
 ]
 
