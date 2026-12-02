@@ -14,7 +14,7 @@ Assistant documentaire pour techniciens de maintenance : RAG agentique multimoda
 - [x] Étape 5 : Images (CLIP + descriptions textuelles indexées)
 - [X] Étape 6 : Pipeline RAG avec Qwen (Ollama)
 - [x] Étape 7 : Interface Streamlit
-- [ ] Étape 8 : Orchestration agentique avec LangChain
+- [x] Étape 8 : Orchestration agentique avec LangChain
 - [ ] Étape 9 : Rendu (README, captures)
 
 ## Installation
