@@ -82,4 +82,4 @@ if __name__ == "__main__":
         print(t.text[:400])
     for im in images:
         m = im.metadata
-        print(f"\nImage page {m['page']} : {m['largeur']}x{m['hauteur']} -> {im.image_path}")
+        print(f"\nImage page {m['page']} : {m['largeur']}x{m['hauteur']} -> {im.image_path}")   

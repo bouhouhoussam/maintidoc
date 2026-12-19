@@ -103,3 +103,15 @@ mémoire de la conversation) ou RAG classique ; un PDF peut être téléversé e
 
 Fine-tuning, orchestration multi-agents avec MCP (historique d'interventions, ticket de
 maintenance validé par un humain), clients web / Telegram / Discord, sécurité, déploiement.
+## Étape 2 : orchestration multi-agents et MCP
+
+- [x] 2.0 Dépendances (mcp, langchain-mcp-adapters, langgraph-cli)
+- [x] 2.1 Agent LangChain : tools prédéfinis et middlewares
+- [ ] 2.2 RAG agentique avec LangGraph (+ LangGraph Studio)
+- [ ] 2.3 Serveur MCP (tools de MaintiDoc) testé avec l'inspector
+- [ ] 2.4 Agent client MCP en streamable-http (+ n8n)
+- [ ] 2.5 Orchestrateur multi-agents (documentation, historique, ticket HITL)
+- [ ] 2.6 Interface Streamlit et README final
+## Suite du projet
+
+Fine-tuning, clients web / Telegram / Discord, sécurité, déploiement.
