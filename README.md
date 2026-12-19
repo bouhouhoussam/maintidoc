@@ -108,7 +108,7 @@ maintenance validé par un humain), clients web / Telegram / Discord, sécurité
 - [x] 2.0 Dépendances (mcp, langchain-mcp-adapters, langgraph-cli)
 - [x] 2.1 Agent LangChain : tools prédéfinis et middlewares
 - [x] 2.2 RAG agentique avec LangGraph (+ LangGraph Studio)
-- [ ] 2.3 Serveur MCP (tools de MaintiDoc) testé avec l'inspector
+- [x] 2.3 Serveur MCP (tools de MaintiDoc) testé avec l'inspector
 - [ ] 2.4 Agent client MCP en streamable-http (+ n8n)
 - [ ] 2.5 Orchestrateur multi-agents (documentation, historique, ticket HITL)
 - [ ] 2.6 Interface Streamlit et README final
