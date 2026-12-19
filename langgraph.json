@@ -1,0 +1,6 @@
+{
+  "dependencies": ["."],
+  "graphs": {
+    "maintidoc": "./src/maintidoc/graphe.py:graph"
+  }
+}

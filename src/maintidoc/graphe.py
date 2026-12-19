@@ -16,6 +16,11 @@ SYSTEME_REPONSE = (
     "Si les résultats ne contiennent pas la réponse, dis-le : n'invente rien."
 )
 
+SYSTEME_AGENT = SYSTEME + (
+    " IMPORTANT : pour toute demande de figure, d'image, de schéma ou de diagramme, tu DOIS appeler "
+    "rechercher_images, même si tu as déjà parlé du sujet plus tôt. Pour toute nouvelle question sur "
+    "le contenu du document, appelle rechercher_documents.")
+
 
 class Etat(MessagesState):
     """État du graphe : la liste des messages + le verdict de la notation."""
@@ -53,8 +58,7 @@ def _nb_reformulations(messages) -> int:
 def agent(state: Etat):
     """Le LLM décide : appeler un outil ou répondre directement."""
     llm = _llm().bind_tools(OUTILS)
-    return {"messages": [llm.invoke([SystemMessage(SYSTEME)] + state["messages"])]}
-
+    return {"messages": [llm.invoke([SystemMessage(SYSTEME_AGENT)] + state["messages"])]}
 
 def noter(state: Etat):
     """Vérifie si les passages trouvés sont pertinents pour la question."""
