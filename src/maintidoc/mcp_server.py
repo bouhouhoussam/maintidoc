@@ -1,9 +1,18 @@
-"""Étape 2.3 : serveur MCP exposant les deux outils de MaintiDoc (streamable-http)."""
+"""Étape 2.3 / 2.4b : serveur MCP exposant les deux outils de MaintiDoc (streamable-http)."""
 from mcp.server.fastmcp import FastMCP
+from mcp.server.transport_security import TransportSecuritySettings
 
 from maintidoc.agent import rechercher_documents as _docs, rechercher_images as _images
 
-mcp = FastMCP("MaintiDoc", host="127.0.0.1", port=8001)   # URL : http://127.0.0.1:8001/mcp
+# n8n tourne dans Docker et appelle http://host.docker.internal:8001/mcp :
+# on autorise ce nom d'hôte en plus de localhost (sinon le serveur répond 421 Invalid Host header)
+securite = TransportSecuritySettings(
+    enable_dns_rebinding_protection=True,
+    allowed_hosts=["127.0.0.1:*", "localhost:*", "[::1]:*", "host.docker.internal:*"],
+    allowed_origins=["http://127.0.0.1:*", "http://localhost:*", "http://host.docker.internal:*"],
+)
+
+mcp = FastMCP("MaintiDoc", host="127.0.0.1", port=8001, transport_security=securite)
 
 
 @mcp.tool()
