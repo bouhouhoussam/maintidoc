@@ -38,22 +38,18 @@ https://github.com/bouhouhoussam/maintidoc. Dossier local : `C:\Users\bouho\Desk
 | `approbation.py` | 2.5a : jeton d'approbation signé (HMAC) lié à l'utilisateur et au contenu exact du ticket |
 | `mcp_maintenance.py` | 2.5a : serveur MCP de maintenance simulé (port 8002) : `get_equipment_history`, `get_open_tickets`, `create_ticket` ; contrôle d'accès côté serveur (en-tête `Authorization: Bearer tok-alice` ou `tok-bob`), idempotence |
 | `demo_maintenance.py` | 2.5a : démonstration des 7 contrôles du serveur de maintenance |
+| `app_orchestrateur.py` | 2.6 : interface Streamlit de l'orchestrateur (approbation ou annulation du brouillon exact) |
 | `orchestrateur.py` | 2.5b : orchestrateur LangGraph : analyser, documentaire (MCP docs), historique (MCP maintenance), brouillon de ticket, **approbation humaine (`interrupt`)**, création du ticket, réponse |
 
 ## Avancement de l'Étape 2 (checklist du README)
 
 - [x] 2.0 dépendances ; [x] 2.1 agent avancé ; [x] 2.2 LangGraph + Studio ; [x] 2.3 serveur MCP + inspector ; [x] 2.4 agent client MCP + n8n
-- Poussés sur GitHub : tout jusqu'à `mcp_maintenance.py` (2.5a).
-- **`orchestrateur.py` (2.5b) existe en local mais n'est probablement pas encore commité** : vérifie avec `git status`.
-- Dernier test de l'orchestrateur : échec `ConnectError` dans le nœud `historique` parce que le serveur de maintenance (port 8002) n'était pas lancé. Il faut lancer les deux serveurs MCP puis l'orchestrateur.
-- Le test attendu (alice, POMPE-01, « Le voyant orange de la POMPE-01 est revenu. Consulte les dernières interventions et prépare un ticket. ») doit afficher `[VALIDATION HUMAINE]` avec un brouillon, puis créer le ticket après `o`. Capture attendue : `docs/orchestrateur_validation.png`.
+- [x] 2.5 orchestrateur ; [x] 2.6 interface `app_orchestrateur.py` et README final
+- L'utilisateur fait lui-même les commits et les push : lui donner seulement les commandes.
 
 ## Ce qu'il reste à faire
 
-1. **Valider l'orchestrateur 2.5b** : lancer `mcp_maintenance`, `mcp_server`, puis `orchestrateur` ; corriger les erreurs ; capture dans `docs/orchestrateur_validation.png`. Si la validation humaine marche, `2.5` est terminé.
-2. **2.6 : interface Streamlit** pour l'orchestrateur (nouveau fichier, par exemple `app_orchestrateur.py`) : saisie de la question, choix de l'utilisateur (alice ou bob), affichage de la réponse et des étapes, **bouton d'approbation explicite** avec le brouillon exact affiché (reprendre le workflow avec `Command(resume={"approuve": True})`), bouton d'annulation. Captures dans `docs/`.
-3. **README final** : renommer le titre « Étape 2 » en « Étape 3 : orchestration agentique et MCP » (vocabulaire de la feuille de route du prof), cocher toutes les cases, ajouter le schéma du graphe (Mermaid), les captures (Studio, inspector, n8n, orchestrateur, Streamlit), les limites (corpus du PDF, petit modèle, serveurs simulés en mémoire) et la procédure de lancement.
-4. Optionnel : ajouter le graphe de l'orchestrateur dans `langgraph.json` pour LangGraph Studio.
+- Optionnel : ajouter le graphe de l'orchestrateur dans `langgraph.json` pour LangGraph Studio.
 
 ## Contraintes du prof (feuille de route, Étape 3)
 

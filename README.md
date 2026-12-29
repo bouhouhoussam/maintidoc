@@ -2,7 +2,8 @@
 
 Assistant documentaire pour techniciens de maintenance : il répond à partir d'un PDF
 (texte, tableaux, images) avec des **références vérifiables** (page, type, score).
-Projet « IA Générative Multi-Modale et Agentique », **Étape 1 : RAG agentique multi-modal**.
+Projet « IA Générative Multi-Modale et Agentique », **Étape 1 : RAG agentique multi-modal** et
+**Étape 3 : orchestration agentique et MCP** (plus bas).
 
 ## Avancement
 
@@ -83,9 +84,9 @@ mémoire de la conversation) ou RAG classique ; un PDF peut être téléversé e
 
 ## Captures
 
-![Accueil](docs/streamlit_accueil.png)
 ![Réponse](docs/streamlit_reponse.png)
-![Sources](docs/streamlit_sources.png)
+![Sources](docs/streamlit_sources1.png)
+![Sources (suite)](docs/streamlit_sources2.png)
 ![Mode agentique](docs/streamlit_agent.png)
 
 ## Limites connues
@@ -99,11 +100,7 @@ mémoire de la conversation) ou RAG classique ; un PDF peut être téléversé e
   les images et les passages bruts renvoyés par les outils.
 - Les tableaux sans traits de séparation sont détectés de façon approximative.
 
-## Suite du projet
-
-Fine-tuning, orchestration multi-agents avec MCP (historique d'interventions, ticket de
-maintenance validé par un humain), clients web / Telegram / Discord, sécurité, déploiement.
-## Étape 2 : orchestration multi-agents et MCP
+## Étape 3 : orchestration agentique et MCP
 
 - [x] 2.0 Dépendances (mcp, langchain-mcp-adapters, langgraph-cli)
 - [x] 2.1 Agent LangChain : tools prédéfinis et middlewares
@@ -111,7 +108,108 @@ maintenance validé par un humain), clients web / Telegram / Discord, sécurité
 - [x] 2.3 Serveur MCP (tools de MaintiDoc) testé avec l'inspector
 - [x] 2.4 Agent client MCP en streamable-http (+ n8n)
 - [x] 2.5 Orchestrateur multi-agents (documentation, historique, ticket HITL)
-- [ ] 2.6 Interface Streamlit et README final
+- [x] 2.6 Interface Streamlit et README final
+
+L'assistant consulte la documentation et l'historique d'un équipement, propose un ticket de
+maintenance, et ne le crée **qu'après l'approbation explicite d'un humain**.
+
+### Graphe de l'orchestrateur
+
+```mermaid
+flowchart TD
+    D([Question]) --> A[analyser]
+    A -.-> DOC["documentaire<br/>MCP 8001"]
+    A -.-> H["historique<br/>MCP 8002"]
+    A -.-> R[repondre]
+    DOC -.-> H
+    DOC -.-> R
+    H -.-> B[brouillon]
+    H -.->|accès refusé| R
+    B -.-> AP{{"approbation<br/>interrupt : décision humaine"}}
+    B -.->|aucun ticket proposé| R
+    AP -.->|approuvé| C["creer_ticket<br/>MCP 8002"]
+    AP -.->|annulé| R
+    C --> R
+    R --> F([Réponse])
+```
+
+### Fichiers
+
+| Fichier (`src/maintidoc/`) | Rôle |
+|---|---|
+| `agent_avance.py` | Agent LangChain : outils prédéfinis et middlewares |
+| `graphe.py` | RAG agentique LangGraph (testé dans LangGraph Studio) |
+| `mcp_server.py` | Serveur MCP documentaire (port 8001) |
+| `agent_mcp.py` | Agent LangChain client du serveur MCP documentaire |
+| `approbation.py` | Jeton d'approbation signé (HMAC) |
+| `mcp_maintenance.py` | Serveur MCP de maintenance simulé (port 8002) |
+| `demo_maintenance.py` | Démonstration des contrôles du serveur de maintenance |
+| `orchestrateur.py` | Orchestrateur LangGraph avec interruption humaine |
+| `app_orchestrateur.py` | Interface Streamlit de l'orchestrateur |
+
+### Sécurité des tickets
+
+- **Autorisation côté serveur** : alice accède à POMPE-01 et COMPRESSEUR-02, bob à COMPRESSEUR-02
+  seulement. Le serveur vérifie les droits à chaque appel.
+- **Approbation liée au contenu** : après le clic, l'application signe un jeton valable 10 minutes
+  pour cet utilisateur et ce contenu exact. Le LLM n'y a jamais accès ; si le titre ou la
+  description change, le serveur refuse.
+- **Idempotence** : la même demande approuvée deux fois ne crée qu'un seul ticket.
+
+### Lancement
+
+Une seule fois, créer le secret de signature dans `.env` (fichier ignoré par git) :
+
+```powershell
+Add-Content .env "APPROVAL_SECRET=$([guid]::NewGuid().ToString('N') + [guid]::NewGuid().ToString('N'))"
+```
+
+Allumer Docker Desktop et Ollama, puis `docker compose up -d`. Le PDF doit déjà être indexé
+(voir « Utilisation »). Ouvrir ensuite trois terminaux :
+
+```powershell
+uv run python -m maintidoc.mcp_server        # terminal 1 : documentation (port 8001)
+uv run python -m maintidoc.mcp_maintenance   # terminal 2 : maintenance (port 8002)
+uv run streamlit run src/maintidoc/app_orchestrateur.py   # terminal 3 : interface (port 8501)
+```
+
+Sans interface : `uv run python -m maintidoc.orchestrateur` (démonstration dans le terminal).
+Contrôles de sécurité seuls : `uv run python -m maintidoc.demo_maintenance`.
+LangGraph Studio (graphe de `graphe.py`) : `uv run langgraph dev`.
+
+### Captures de l'étape 3
+
+Brouillon exact soumis à l'approbation, puis ticket créé :
+
+![Approbation humaine](docs/orchestrateur_streamlit_approbation.png)
+![Ticket créé](docs/orchestrateur_streamlit_ticket.png)
+
+Accès refusé par le serveur (bob sur POMPE-01) :
+
+![Accès refusé](docs/orchestrateur_streamlit_acces_refuse.png)
+
+Orchestrateur dans le terminal :
+
+![Orchestrateur](docs/orchestrateur_validation.png)
+
+LangGraph Studio, inspector MCP et n8n :
+
+![LangGraph Studio](docs/langgraph_studio.png)
+![Outils dans l'inspector MCP](docs/mcp_inspector_outils.png)
+![Appel dans l'inspector MCP](docs/mcp_inspector_appel.png)
+![Workflow n8n](docs/n8n_workflow.png)
+![Conversation n8n](docs/n8n_chat.png)
+
+### Limites de l'étape 3
+
+- **Corpus** : le PDF est un article de recherche, pas un manuel d'équipement. Pour un voyant de
+  pompe, l'agent documentaire répond « Le document ne contient pas cette information. »
+- **Petit modèle** : `qwen3:4b` peut mal classer une demande ou mal rédiger un brouillon, d'où la
+  relecture humaine. Une demande avec ticket prend une à deux minutes sur le PC de test.
+- **Service simulé** : utilisateurs, historique et tickets sont en mémoire. Les tickets créés
+  disparaissent au redémarrage du serveur ; les demandes en attente, à celui de l'interface.
+- **Identités simulées** : le choix alice / bob remplace une vraie connexion.
+
 ## Suite du projet
 
 Fine-tuning, clients web / Telegram / Discord, sécurité, déploiement.
