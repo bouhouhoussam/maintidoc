@@ -106,8 +106,8 @@ mémoire de la conversation) ou RAG classique ; un PDF peut être téléversé e
 - [x] Catalogue : titre, famille, version, source, droits d'accès (`data/catalogue.json`)
 - [x] Indexation `bge-m3` dans pgvector, recherche filtrée selon l'utilisateur
 - [x] Tests documentaires et d'accès : [docs/rapport_corpus.md](docs/rapport_corpus.md)
-- [ ] Corpus branché sur l'agent documentaire, le serveur MCP et les interfaces
-- [ ] API FastAPI
+- [x] Corpus branché sur le serveur MCP, l'orchestrateur et son interface Streamlit
+- [x] API FastAPI (`api.py`, port 8000)
 
 Les documents viennent du ministère américain de l'Énergie et de la marine américaine. Ils sont en
 anglais ; `bge-m3` est multilingue, les questions peuvent donc être posées en français.
@@ -124,6 +124,26 @@ uv run python -m maintidoc.evaluer_corpus      # tests, écrit docs/rapport_corp
 | `corpus.py` | Lecture du catalogue et téléchargement des PDF |
 | `indexation_corpus.py` | Découpage, embeddings, recherche avec filtre d'accès |
 | `evaluer_corpus.py` | Tests de recherche et de droits d'accès |
+| `identites.py` | Jetons des utilisateurs simulés |
+| `api.py` | API FastAPI : questions, historique, tickets, décision humaine |
+
+**Réponses citées** : le LLM remplit un schéma Pydantic où chaque phrase indique les passages qui la
+prouvent. Une phrase sans passage est retirée ; titres et pages viennent de la base, pas du LLM.
+
+**API** : `uv run python -m maintidoc.api`, puis documentation interactive sur http://127.0.0.1:8000/docs.
+Chaque requête exige l'en-tête `Authorization: Bearer <jeton>`.
+
+| Route | Rôle |
+|---|---|
+| `POST /questions` | Pose une question ; peut renvoyer un brouillon à approuver |
+| `POST /demandes/{id}/decision` | Approuve ou annule, une seule fois, par l'auteur de la demande |
+| `GET /equipements/{id}/historique` et `/tickets` | Lecture, selon les droits |
+
+![Réponse citée](docs/orchestrateur_streamlit_sources.png)
+
+**Limite observée** : une page citée ne garantit pas que la phrase soit exacte. Exemple relevé pendant
+les tests : « tous les 3 mois » pour un filtre d'entrée d'air, alors que la page citée indique 6 mois.
+L'interface affiche donc les passages complets, à relire avant d'agir.
 
 **Choix de pgvector au lieu de Qdrant** : la base PostgreSQL existait déjà. Elle stocke les vecteurs
 et les métadonnées, et applique le filtre des droits pendant la recherche, sans service en plus.
@@ -195,8 +215,8 @@ Une seule fois, créer le secret de signature dans `.env` (fichier ignoré par g
 Add-Content .env "APPROVAL_SECRET=$([guid]::NewGuid().ToString('N') + [guid]::NewGuid().ToString('N'))"
 ```
 
-Allumer Docker Desktop et Ollama, puis `docker compose up -d`. Le PDF doit déjà être indexé
-(voir « Utilisation »). Ouvrir ensuite trois terminaux :
+Allumer Docker Desktop et Ollama, puis `docker compose up -d`. Le corpus doit déjà être indexé
+(voir « Corpus de maintenance »). Ouvrir ensuite trois terminaux :
 
 ```powershell
 uv run python -m maintidoc.mcp_server        # terminal 1 : documentation (port 8001)
@@ -233,10 +253,11 @@ LangGraph Studio, inspector MCP et n8n :
 
 ### Limites de l'étape 3
 
-- **Corpus** : le PDF est un article de recherche, pas un manuel d'équipement. Pour un voyant de
-  pompe, l'agent documentaire répond « Le document ne contient pas cette information. »
+- **Corpus** : les documents sont généraux. Ils ne décrivent pas les voyants de la POMPE-01, l'agent
+  répond alors « Les documents ne contiennent pas cette information. » L'interface de l'étape 1
+  (`app.py`) et n8n utilisent encore l'article « Attention Is All You Need ».
 - **Petit modèle** : `qwen3:4b` peut mal classer une demande ou mal rédiger un brouillon, d'où la
-  relecture humaine. Une demande avec ticket prend une à deux minutes sur le PC de test.
+  relecture humaine.
 - **Service simulé** : utilisateurs, historique et tickets sont en mémoire. Les tickets créés
   disparaissent au redémarrage du serveur ; les demandes en attente, à celui de l'interface.
 - **Identités simulées** : le choix alice / bob remplace une vraie connexion.
