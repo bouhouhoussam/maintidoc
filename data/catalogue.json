@@ -1,0 +1,302 @@
+[
+  {
+    "fichier": "pump_selection.pdf",
+    "titre": "Pump Selection Considerations (Tip Sheet 2)",
+    "famille": "pompes",
+    "version": "2005-10",
+    "langue": "en",
+    "source": "U.S. Department of Energy",
+    "acces": "pompes",
+    "url": "https://www.energy.gov/sites/prod/files/2014/05/f16/pump_selection.pdf"
+  },
+  {
+    "fichier": "efficient_centrifug_pumps.pdf",
+    "titre": "Select an Energy-Efficient Centrifugal Pump (Tip Sheet 3)",
+    "famille": "pompes",
+    "version": "2005-10",
+    "langue": "en",
+    "source": "U.S. Department of Energy",
+    "acces": "pompes",
+    "url": "https://www.energy.gov/sites/prod/files/2014/05/f16/efficient_centrifug_pumps.pdf"
+  },
+  {
+    "fichier": "test_pumping_system__pumping_systemts4.pdf",
+    "titre": "Test for Pumping System Efficiency (Tip Sheet 4)",
+    "famille": "pompes",
+    "version": "2005-09",
+    "langue": "en",
+    "source": "U.S. Department of Energy",
+    "acces": "pompes",
+    "url": "https://www.energy.gov/sites/prod/files/2014/05/f16/test_pumping_system__pumping_systemts4.pdf"
+  },
+  {
+    "fichier": "maintain_pumping_systemsts5.pdf",
+    "titre": "Maintain Pumping Systems Effectively (Tip Sheet 5)",
+    "famille": "pompes",
+    "version": "2005-09",
+    "langue": "en",
+    "source": "U.S. Department of Energy",
+    "acces": "pompes",
+    "url": "https://www.energy.gov/sites/prod/files/2014/05/f16/maintain_pumping_systemsts5.pdf"
+  },
+  {
+    "fichier": "match_pumps_to_system.pdf",
+    "titre": "Match Pumps to System Requirements (Tip Sheet 6)",
+    "famille": "pompes",
+    "version": "2005-10",
+    "langue": "en",
+    "source": "U.S. Department of Energy",
+    "acces": "pompes",
+    "url": "https://www.energy.gov/sites/prod/files/2014/05/f16/match_pumps_to_system.pdf"
+  },
+  {
+    "fichier": "trim_replace_impellers7.pdf",
+    "titre": "Trim or Replace Impellers on Oversized Pumps (Tip Sheet 7)",
+    "famille": "pompes",
+    "version": "2006-09",
+    "langue": "en",
+    "source": "U.S. Department of Energy",
+    "acces": "pompes",
+    "url": "https://www.energy.gov/sites/prod/files/2014/05/f16/trim_replace_impellers7.pdf"
+  },
+  {
+    "fichier": "optimize_parallel_pumping.pdf",
+    "titre": "Optimize Parallel Pumping Systems (Tip Sheet 8)",
+    "famille": "pompes",
+    "version": "2006-10",
+    "langue": "en",
+    "source": "U.S. Department of Energy",
+    "acces": "pompes",
+    "url": "https://www.energy.gov/sites/prod/files/2014/05/f16/optimize_parallel_pumping.pdf"
+  },
+  {
+    "fichier": "reduce_pumping_costs.pdf",
+    "titre": "Reduce Pumping Costs through Optimum Pipe Sizing (Tip Sheet 9)",
+    "famille": "pompes",
+    "version": "2005-10",
+    "langue": "en",
+    "source": "U.S. Department of Energy",
+    "acces": "pompes",
+    "url": "https://www.energy.gov/sites/prod/files/2014/05/f16/reduce_pumping_costs.pdf"
+  },
+  {
+    "fichier": "control_valves_pumping_ts10.pdf",
+    "titre": "Energy Savings Opportunities in Control Valves (Tip Sheet 10)",
+    "famille": "pompes",
+    "version": "2007-03",
+    "langue": "en",
+    "source": "U.S. Department of Energy",
+    "acces": "pompes",
+    "url": "https://www.energy.gov/sites/prod/files/2014/05/f16/control_valves_pumping_ts10.pdf"
+  },
+  {
+    "fichier": "adjust_speed_pumping.pdf",
+    "titre": "Adjustable Speed Pumping Applications (Tip Sheet 11)",
+    "famille": "pompes",
+    "version": "2007-01",
+    "langue": "en",
+    "source": "U.S. Department of Energy",
+    "acces": "pompes",
+    "url": "https://www.energy.gov/sites/prod/files/2014/05/f16/adjust_speed_pumping.pdf"
+  },
+  {
+    "fichier": "pump.pdf",
+    "titre": "Improving Pumping System Performance: A Sourcebook for Industry",
+    "famille": "pompes",
+    "version": "2e édition",
+    "langue": "en",
+    "source": "U.S. Department of Energy",
+    "acces": "pompes",
+    "url": "https://www.energy.gov/sites/prod/files/2014/05/f16/pump.pdf"
+  },
+  {
+    "fichier": "38949.pdf",
+    "titre": "Control Strategies for Centrifugal Pumps with Variable Flow Rate (Tip Sheet 12)",
+    "famille": "pompes",
+    "version": "2007-05",
+    "langue": "en",
+    "source": "U.S. Department of Energy",
+    "acces": "pompes",
+    "url": "https://www1.eere.energy.gov/manufacturing/tech_assistance/pdfs/38949.pdf"
+  },
+  {
+    "fichier": "DOE-HDBK-1018-93_VOL1.pdf",
+    "titre": "DOE Fundamentals Handbook: Mechanical Science, Volume 1",
+    "famille": "pompes",
+    "version": "1993-01",
+    "langue": "en",
+    "source": "U.S. Department of Energy",
+    "acces": "pompes",
+    "url": "https://www.energy.gov/sites/default/files/2026-04/DOE-HDBK-1018-93_VOL1.pdf"
+  },
+  {
+    "fichier": "compressed_air1.pdf",
+    "titre": "Determine the Cost of Compressed Air for Your Plant (Tip Sheet 1)",
+    "famille": "compresseurs",
+    "version": "2004-08",
+    "langue": "en",
+    "source": "U.S. Department of Energy",
+    "acces": "compresseurs",
+    "url": "https://www.energy.gov/sites/prod/files/2014/05/f16/compressed_air1.pdf"
+  },
+  {
+    "fichier": "compressed_air2.pdf",
+    "titre": "Eliminate Inappropriate Uses of Compressed Air (Tip Sheet 2)",
+    "famille": "compresseurs",
+    "version": "2004-08",
+    "langue": "en",
+    "source": "U.S. Department of Energy",
+    "acces": "compresseurs",
+    "url": "https://www.energy.gov/sites/prod/files/2014/05/f16/compressed_air2.pdf"
+  },
+  {
+    "fichier": "compressed_air3.pdf",
+    "titre": "Minimize Compressed Air Leaks (Tip Sheet 3)",
+    "famille": "compresseurs",
+    "version": "2004-08",
+    "langue": "en",
+    "source": "U.S. Department of Energy",
+    "acces": "compresseurs",
+    "url": "https://www.energy.gov/sites/prod/files/2014/05/f16/compressed_air3.pdf"
+  },
+  {
+    "fichier": "compressed_air4.pdf",
+    "titre": "Analyzing Your Compressed Air System (Tip Sheet 4)",
+    "famille": "compresseurs",
+    "version": "2004-08",
+    "langue": "en",
+    "source": "U.S. Department of Energy",
+    "acces": "compresseurs",
+    "url": "https://www.energy.gov/sites/prod/files/2014/05/f16/compressed_air4.pdf"
+  },
+  {
+    "fichier": "compressed_air5.pdf",
+    "titre": "Determining the Right Air Quality for Your Compressed Air System (Tip Sheet 5)",
+    "famille": "compresseurs",
+    "version": "2004-08",
+    "langue": "en",
+    "source": "U.S. Department of Energy",
+    "acces": "compresseurs",
+    "url": "https://www.energy.gov/sites/prod/files/2014/05/f16/compressed_air5.pdf"
+  },
+  {
+    "fichier": "compressed_air6.pdf",
+    "titre": "Preventive Maintenance Strategies for Compressed Air Systems (Tip Sheet 6)",
+    "famille": "compresseurs",
+    "version": "2004-08",
+    "langue": "en",
+    "source": "U.S. Department of Energy",
+    "acces": "compresseurs",
+    "url": "https://www.energy.gov/sites/prod/files/2014/05/f16/compressed_air6.pdf"
+  },
+  {
+    "fichier": "compressed_air7.pdf",
+    "titre": "Compressed Air System Control Strategies (Tip Sheet 7)",
+    "famille": "compresseurs",
+    "version": "2004-08",
+    "langue": "en",
+    "source": "U.S. Department of Energy",
+    "acces": "compresseurs",
+    "url": "https://www.energy.gov/sites/prod/files/2014/05/f16/compressed_air7.pdf"
+  },
+  {
+    "fichier": "compressed_air8.pdf",
+    "titre": "Stabilizing System Pressure (Tip Sheet 8)",
+    "famille": "compresseurs",
+    "version": "2004-08",
+    "langue": "en",
+    "source": "U.S. Department of Energy",
+    "acces": "compresseurs",
+    "url": "https://www.energy.gov/sites/prod/files/2014/05/f16/compressed_air8.pdf"
+  },
+  {
+    "fichier": "compressed_air9.pdf",
+    "titre": "Compressed Air Storage Strategies (Tip Sheet 9)",
+    "famille": "compresseurs",
+    "version": "2004-08",
+    "langue": "en",
+    "source": "U.S. Department of Energy",
+    "acces": "compresseurs",
+    "url": "https://www.energy.gov/sites/prod/files/2014/05/f16/compressed_air9.pdf"
+  },
+  {
+    "fichier": "compressed_air10.pdf",
+    "titre": "Engineer End Uses for Maximum Efficiency (Tip Sheet 10)",
+    "famille": "compresseurs",
+    "version": "2004-08",
+    "langue": "en",
+    "source": "U.S. Department of Energy",
+    "acces": "compresseurs",
+    "url": "https://www.energy.gov/sites/prod/files/2014/05/f16/compressed_air10.pdf"
+  },
+  {
+    "fichier": "compressed_air11.pdf",
+    "titre": "Alternative Strategies for Low-Pressure End Uses (Tip Sheet 11)",
+    "famille": "compresseurs",
+    "version": "2004-08",
+    "langue": "en",
+    "source": "U.S. Department of Energy",
+    "acces": "compresseurs",
+    "url": "https://www.energy.gov/sites/prod/files/2014/05/f16/compressed_air11.pdf"
+  },
+  {
+    "fichier": "compressed_air12.pdf",
+    "titre": "Maintaining System Air Quality (Tip Sheet 12)",
+    "famille": "compresseurs",
+    "version": "2004-08",
+    "langue": "en",
+    "source": "U.S. Department of Energy",
+    "acces": "compresseurs",
+    "url": "https://www.energy.gov/sites/prod/files/2014/05/f16/compressed_air12.pdf"
+  },
+  {
+    "fichier": "compressed_air13.pdf",
+    "titre": "Remove Condensate with Minimal Air Loss (Tip Sheet 13)",
+    "famille": "compresseurs",
+    "version": "2004-08",
+    "langue": "en",
+    "source": "U.S. Department of Energy",
+    "acces": "compresseurs",
+    "url": "https://www.energy.gov/sites/prod/files/2014/05/f16/compressed_air13.pdf"
+  },
+  {
+    "fichier": "compressed_air14.pdf",
+    "titre": "Effect of Intake on Compressor Performance (Tip Sheet 14)",
+    "famille": "compresseurs",
+    "version": "2004-08",
+    "langue": "en",
+    "source": "U.S. Department of Energy",
+    "acces": "compresseurs",
+    "url": "https://www.energy.gov/sites/prod/files/2014/05/f16/compressed_air14.pdf"
+  },
+  {
+    "fichier": "compressed_air_sourcebook_v3.pdf",
+    "titre": "Improving Compressed Air System Performance: A Sourcebook for Industry",
+    "famille": "compresseurs",
+    "version": "3e édition",
+    "langue": "en",
+    "source": "U.S. Department of Energy",
+    "acces": "compresseurs",
+    "url": "https://www.energy.gov/sites/prod/files/2016/03/f30/Improving%20Compressed%20Air%20Sourcebook%20version%203.pdf"
+  },
+  {
+    "fichier": "DOE-HDBK-1018-93_VOL2.pdf",
+    "titre": "DOE Fundamentals Handbook: Mechanical Science, Volume 2",
+    "famille": "compresseurs",
+    "version": "1993-01",
+    "langue": "en",
+    "source": "U.S. Department of Energy",
+    "acces": "compresseurs",
+    "url": "https://www.energy.gov/sites/default/files/2026-04/DOE-HDBK-1018-93_VOL2.pdf"
+  },
+  {
+    "fichier": "mo206.pdf",
+    "titre": "Maintenance and Operation of Air Compressor Plants (NAVFAC MO-206)",
+    "famille": "compresseurs",
+    "version": "1989-01",
+    "langue": "en",
+    "source": "U.S. Navy (NAVFAC)",
+    "acces": "compresseurs",
+    "url": "https://www.wbdg.org/NAVFAC/OPER/mo206.pdf"
+  }
+]

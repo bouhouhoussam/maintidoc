@@ -100,6 +100,37 @@ mémoire de la conversation) ou RAG classique ; un PDF peut être téléversé e
   les images et les passages bruts renvoyés par les outils.
 - Les tableaux sans traits de séparation sont détectés de façon approximative.
 
+## Corpus de maintenance (complément de l'étape 1)
+
+- [x] 30 documents techniques, deux familles : pompes (13) et compresseurs d'air (17)
+- [x] Catalogue : titre, famille, version, source, droits d'accès (`data/catalogue.json`)
+- [x] Indexation `bge-m3` dans pgvector, recherche filtrée selon l'utilisateur
+- [x] Tests documentaires et d'accès : [docs/rapport_corpus.md](docs/rapport_corpus.md)
+- [ ] Corpus branché sur l'agent documentaire, le serveur MCP et les interfaces
+- [ ] API FastAPI
+
+Les documents viennent du ministère américain de l'Énergie et de la marine américaine. Ils sont en
+anglais ; `bge-m3` est multilingue, les questions peuvent donc être posées en français.
+
+```powershell
+ollama pull bge-m3
+uv run python -m maintidoc.corpus              # télécharge les 30 PDF (19 Mo) dans data/corpus
+uv run python -m maintidoc.indexation_corpus   # indexe environ 1 170 passages
+uv run python -m maintidoc.evaluer_corpus      # tests, écrit docs/rapport_corpus.md
+```
+
+| Fichier (`src/maintidoc/`) | Rôle |
+|---|---|
+| `corpus.py` | Lecture du catalogue et téléchargement des PDF |
+| `indexation_corpus.py` | Découpage, embeddings, recherche avec filtre d'accès |
+| `evaluer_corpus.py` | Tests de recherche et de droits d'accès |
+
+**Choix de pgvector au lieu de Qdrant** : la base PostgreSQL existait déjà. Elle stocke les vecteurs
+et les métadonnées, et applique le filtre des droits pendant la recherche, sans service en plus.
+
+**OCR** : inutile ici, les PDF contiennent déjà du texte. Les pages ignorées sont vides ou ne
+contiennent qu'une figure.
+
 ## Étape 3 : orchestration agentique et MCP
 
 - [x] 2.0 Dépendances (mcp, langchain-mcp-adapters, langgraph-cli)

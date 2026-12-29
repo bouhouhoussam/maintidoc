@@ -13,3 +13,4 @@ wheels/
 pgdata/
 extraction/
 .langgraph_api/
+data/corpus/
