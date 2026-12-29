@@ -151,6 +151,15 @@ et les métadonnées, et applique le filtre des droits pendant la recherche, san
 **OCR** : inutile ici, les PDF contiennent déjà du texte. Les pages ignorées sont vides ou ne
 contiennent qu'une figure.
 
+## Fine-tuning LoRA (TP 6 appliqué au projet)
+
+- [x] Données : 184 signalements de pannes de pompes et de compresseurs
+- [x] Modèle de base évalué, entraînement LoRA, adaptateur et modèle fusionné évalués
+- [ ] Modèle branché sur les tickets de MaintiDoc
+
+Classement entièrement juste sur 40 signalements de test : **17,5 % avant, 57,5 % après**
+(`qwen3:4b` sans fine-tuning : 40 %). Méthode, résultats et limites : [finetuning/README.md](finetuning/README.md).
+
 ## Étape 3 : orchestration agentique et MCP
 
 - [x] 2.0 Dépendances (mcp, langchain-mcp-adapters, langgraph-cli)
@@ -264,4 +273,4 @@ LangGraph Studio, inspector MCP et n8n :
 
 ## Suite du projet
 
-Fine-tuning, clients web / Telegram / Discord, sécurité, déploiement.
+Clients web / Telegram / Discord, sécurité, déploiement.

@@ -1,0 +1,189 @@
+# texte | categorie | priorite | bloquant
+# F fuite, V vibration_bruit, S surchauffe, P pression_debit, E electrique, L lubrification, T filtration, A autre
+[train]
+De l'eau goutte lentement au niveau de la garniture de la POMPE-01|F|m|0
+Grosse fuite d'huile sous le compresseur, le sol est glissant|F|h|0
+La bride de refoulement a lâché, l'eau jaillit et la pompe a été coupée|F|h|1
+Légère trace d'humidité sur un raccord, à surveiller à la prochaine ronde|F|b|0
+On entend un sifflement d'air sur le flexible du poste 3|F|m|0
+Le joint mécanique fuit de plus en plus depuis hier|F|m|0
+Produit corrosif qui s'écoule du corps de pompe|F|h|0
+Petite perte d'air sur un raccord rapide, sans effet sur la production|F|b|0
+Le purgeur reste ouvert et laisse échapper l'air en continu|F|m|0
+Tuyau d'aspiration percé, impossible d'amorcer la pompe|F|h|1
+Suintement d'huile autour du carter, niveau encore correct|F|b|0
+La cuve d'air fuit au niveau d'une soudure|F|h|0
+Fuite d'air sur la vanne d'isolement, le compresseur se met en charge plus souvent|F|m|0
+Le presse-étoupe goutte plus que d'habitude|F|m|0
+Fuite importante sur le réseau, la pression tombe à zéro et l'atelier est arrêté|F|h|1
+La POMPE-01 vibre beaucoup plus que la semaine dernière|V|m|0
+Claquement métallique violent, on a arrêté la machine tout de suite|V|h|1
+Léger bourdonnement au démarrage qui disparaît après une minute|V|b|0
+Bruit de billes dans la pompe quand le débit augmente|V|m|0
+Les boulons du socle se desserrent à cause des vibrations|V|h|0
+Le roulement côté moteur grince en continu|V|m|0
+Le capot du compresseur résonne un peu, il faudrait resserrer une vis|V|b|0
+Vibrations très fortes, la tuyauterie bouge et menace de casser|V|h|0
+Bruit de frottement entre la roue et le corps de pompe|V|h|0
+L'accouplement a cassé dans un grand bruit, la pompe ne tourne plus|V|h|1
+Ronronnement inhabituel mais les mesures restent normales|V|b|0
+Le compresseur cogne à chaque cycle|V|m|0
+Mesure vibratoire au-dessus du seuil d'alerte sur le palier|V|m|0
+Le ventilateur de refroidissement fait un petit bruit de feuille coincée|V|b|0
+Bruit anormal du réducteur, à vérifier cette semaine|V|m|0
+Le compresseur s'est arrêté tout seul sur sécurité température|S|h|1
+Le palier de la pompe est tiède, un peu plus que d'habitude|S|b|0
+Température d'huile à 105 degrés et elle continue de monter|S|h|0
+Le moteur chauffe après deux heures de marche|S|m|0
+Odeur de brûlé et fumée au niveau du moteur|S|h|0
+L'air sort du compresseur plus chaud que la normale|S|m|0
+Le radiateur est couvert de poussière, la température grimpe un peu|S|m|0
+Impossible de toucher le corps de pompe tellement il est brûlant|S|h|0
+La sécurité thermique saute dès qu'on relance, la pompe reste à l'arrêt|S|h|1
+Température deux degrés au-dessus de la moyenne, sans autre symptôme|S|b|0
+Le local compresseur est mal ventilé, il y fait chaud l'après-midi|S|b|0
+Surchauffe répétée du deuxième étage de compression|S|m|0
+Le refroidisseur ne refroidit plus assez l'air|S|m|0
+Le moteur est bloqué après une surchauffe|S|h|1
+Alarme température haute apparue une fois ce matin, puis disparue|S|m|0
+Le débit de la pompe a baissé d'environ 20 %|P|m|0
+Plus aucun débit au refoulement, la ligne est arrêtée|P|h|1
+La pression oscille légèrement autour de la consigne|P|b|0
+Le compresseur n'arrive plus à monter à 7 bars|P|m|0
+La soupape de sécurité se déclenche sans arrêt, pression trop haute|P|h|0
+La pompe se désamorce une fois par jour|P|m|0
+Pression au manomètre un peu basse mais les outils fonctionnent|P|b|0
+Surpression dans la cuve, le pressostat ne coupe pas|P|h|0
+La pompe tourne mais rien ne sort, production bloquée|P|h|1
+Les machines du bout de ligne manquent d'air aux heures de pointe|P|m|0
+Cavitation probable, la pression de refoulement fluctue|P|m|0
+Il faut régler la consigne de pression de 0,2 bar quand vous aurez le temps|P|b|0
+Le compresseur tourne en charge en permanence sans atteindre la consigne|P|m|0
+La vanne de régulation reste fermée, plus d'alimentation en eau|P|h|1
+Débit irrégulier depuis le changement de la roue|P|m|0
+Le disjoncteur saute à chaque démarrage, la pompe ne part pas|E|h|1
+Le voyant orange de la POMPE-01 est allumé|E|m|0
+L'écran du compresseur clignote de temps en temps|E|b|0
+Câble d'alimentation dénudé près de la pompe|E|h|0
+Le moteur ne démarre plus du tout, aucun bruit|E|h|1
+Une lampe du coffret de commande est grillée|E|b|0
+Le variateur affiche un défaut puis repart tout seul|E|m|0
+Étincelles dans l'armoire électrique au démarrage|E|h|0
+Le capteur de pression envoie des valeurs incohérentes|E|m|0
+L'arrêt d'urgence ne fonctionne pas|E|h|0
+Un opérateur a pris une petite décharge en touchant le carter|E|h|0
+L'étiquette du bouton marche est effacée|E|b|0
+Le moteur consomme plus de courant que d'habitude|E|m|0
+Le compresseur ne répond plus à la commande à distance, on le lance en local|E|m|0
+Coupure de l'automate, tout le groupe est à l'arrêt|E|h|1
+Niveau d'huile du compresseur légèrement sous le repère|L|b|0
+Plus d'huile dans le compresseur, il s'est mis en sécurité|L|h|1
+L'huile est devenue noire et épaisse|L|m|0
+Le palier n'a pas été graissé depuis six mois|L|m|0
+Pression d'huile très basse, alarme rouge en marche|L|h|0
+Prévoir la vidange annuelle du compresseur|L|b|0
+On trouve de l'eau dans l'huile du carter|L|m|0
+Le compresseur consomme un litre d'huile par semaine|L|m|0
+Palier à sec, il commence à gripper|L|h|0
+Le graisseur automatique est vide|L|m|0
+La pompe à huile est cassée, compresseur arrêté|L|h|1
+Commander de la graisse pour le stock|L|b|0
+Particules métalliques trouvées dans l'huile|L|h|0
+De l'huile passe dans l'air comprimé en sortie|L|m|0
+Faire l'appoint d'huile lors de la prochaine maintenance|L|b|0
+Le filtre d'entrée d'air est un peu poussiéreux|T|b|0
+Filtre complètement colmaté, le compresseur s'est arrêté|T|h|1
+La crépine d'aspiration est à moitié bouchée|T|m|0
+Le voyant de colmatage du filtre à air est allumé|T|m|0
+Prévoir un jeu de filtres pour l'entretien du mois prochain|T|b|0
+Filtre à huile déchiré, des débris partent dans le circuit|T|h|0
+La perte de charge du filtre de ligne a doublé|T|m|0
+Crépine bouchée par des algues, la pompe n'aspire plus et la station est arrêtée|T|h|1
+Le sécheur laisse passer de l'eau dans le réseau d'air|T|m|0
+Nettoyer le préfiltre quand la machine sera libre|T|b|0
+Le filtre a été monté à l'envers, le débit d'air est réduit|T|m|0
+Le filtre à air est absent, le compresseur aspire de la poussière de ciment|T|h|0
+Des impuretés arrivent aux outils pneumatiques|T|m|0
+Le manomètre du filtre approche de la zone orange|T|b|0
+Le séparateur d'huile est saturé|T|m|0
+Repeindre le socle de la pompe, la peinture s'écaille|A|b|0
+Il manque la notice du compresseur dans le local|A|b|0
+Le carter de protection de l'accouplement a été retiré, pièces tournantes accessibles|A|h|0
+Demande de formation pour le nouveau technicien|A|b|0
+Le socle en béton est fissuré sous la pompe|A|m|0
+La porte du local compresseur ne ferme plus|A|m|0
+Mettre à jour la fiche de suivi de la POMPE-01|A|b|0
+Un chariot a percuté la pompe, l'arbre est tordu, elle est inutilisable|A|h|1
+Corrosion avancée sur les pieds du compresseur|A|m|0
+Ranger les pièces de rechange dans l'armoire|A|b|0
+Le local pompe est inondé, on ne peut plus rien démarrer|A|h|1
+La plaque signalétique est illisible|A|b|0
+Une vis de fixation du capot est manquante|A|b|0
+La vanne manuelle est très dure à tourner|A|m|0
+L'échelle d'accès à la cuve est cassée, risque de chute|A|h|0
+[val]
+La garniture laisse passer un filet d'eau continu|F|m|0
+Rupture du flexible principal, compresseur coupé en urgence|F|h|1
+Une goutte d'huile par jour sous la pompe|F|b|0
+Le moteur de la pompe tremble quand on augmente la vitesse|V|m|0
+Gros choc entendu puis blocage de l'arbre, pompe hors service|V|h|1
+Petit cliquetis à l'arrêt du compresseur|V|b|0
+La température du palier augmente de jour en jour|S|m|0
+De la fumée sort du compresseur|S|h|0
+Machine à peine plus chaude que d'habitude|S|b|0
+La pression chute quand deux machines tournent ensemble|P|m|0
+Aucune pression dans le réseau, tout le monde attend|P|h|1
+Légère variation de débit sans conséquence|P|b|0
+Le variateur se met en défaut deux fois par semaine|E|m|0
+Fils à nu sur le boîtier de commande|E|h|0
+Le rétroéclairage de l'afficheur est faible|E|b|0
+L'huile du compresseur mousse|L|m|0
+Compresseur bloqué par manque d'huile|L|h|1
+Planifier le graissage du mois prochain|L|b|0
+Le filtre à air s'encrasse deux fois plus vite|T|m|0
+Pompe arrêtée car la crépine est obstruée|T|h|1
+Commander deux filtres de rechange|T|b|0
+Le support de la tuyauterie est tordu|A|m|0
+Garde-corps manquant autour de la fosse de la pompe|A|h|0
+Refaire le marquage au sol devant le compresseur|A|b|0
+[test]
+ya de l'eau partout autour de la pompe, on a du tout couper|F|h|1
+Ça suinte un peu au niveau du raccord d'aspiration, rien de méchant|F|b|0
+L'électrovanne perd de l'air même quand elle est fermée|F|m|0
+Fuite de produit chaud vers le passage piéton|F|h|0
+Le joint de la culasse du compresseur laisse passer de l'air|F|m|0
+La pompe fait un raffut pas possible depuis ce matin mais elle tourne|V|m|0
+Vibration légère ressentie en posant la main, dans les limites du constructeur|V|b|0
+Un bruit d'explosion puis plus rien, le compresseur est mort|V|h|1
+La pompe se déplace sur son socle tellement elle vibre|V|h|0
+On dirait qu'il y a des graviers qui passent dans la roue|V|m|0
+Le bloc de compression est monté à 120 °C, alarme rouge|S|h|0
+Compresseur en rade, défaut température, il refuse de repartir|S|h|1
+Le moteur est plus chaud que celui d'à côté, à regarder|S|m|0
+Il fait un peu chaud près du compresseur en été|S|b|0
+L'eau de refroidissement ressort trop chaude|S|m|0
+On perd 1 bar entre la cuve et l'atelier|P|m|0
+La pompe n'envoie plus rien, la cuve se vide et l'usine est à l'arrêt|P|h|1
+Pression à 12 bars alors que la limite est à 10|P|h|0
+Le manomètre bouge d'un poil, à contrôler un de ces jours|P|b|0
+Il faut deux fois plus de temps pour remplir le réservoir|P|m|0
+J'appuie sur marche et rien ne se passe|E|h|1
+Prise d'alimentation noircie et odeur de plastique brûlé|E|h|0
+Le compteur d'heures n'affiche plus rien, le reste marche|E|b|0
+Le voyant orange est revenu sur la pompe|E|m|0
+La sonde de température donne n'importe quoi|E|m|0
+Vidange à faire avant la fin du trimestre|L|b|0
+L'huile ressemble à du lait|L|m|0
+Voyant pression d'huile rouge, le compresseur tourne encore|L|h|0
+Roulement grippé faute de graisse, arbre bloqué|L|h|1
+On remet de l'huile tous les deux jours, c'est anormal|L|m|0
+Le filtre est gris, il faudra le changer au prochain entretien|T|b|0
+L'indicateur d'encrassement est passé au rouge sur l'aspiration d'air|T|m|0
+Pompe stoppée, un chiffon bouche complètement l'aspiration|T|h|1
+Il y a de l'eau dans les vérins, le sécheur ne fait plus son travail|T|m|0
+Cartouche filtrante percée, de la limaille part vers les paliers|T|h|0
+Le badge du local ne marche pas toujours|A|b|0
+Capot de courroie enlevé, on peut se coincer la main|A|h|0
+Un pied du compresseur est rouillé|A|m|0
+Imprimer une nouvelle étiquette pour la pompe|A|b|0
+Le mur s'est effondré sur la pompe, elle est écrasée|A|h|1
