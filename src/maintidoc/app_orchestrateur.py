@@ -7,7 +7,8 @@ import streamlit as st
 from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.types import Command
 
-from maintidoc.orchestrateur import JETONS, creer_graphe
+from maintidoc.identites import JETONS
+from maintidoc.orchestrateur import AVERTISSEMENT, creer_graphe, message_erreur
 
 NOMS_ETAPES = {
     "analyser": "🧭 Analyse de la demande",
@@ -35,16 +36,6 @@ if "demandes" not in st.session_state:
 
 
 # ---------- exécution du workflow ----------
-def _message_erreur(e: BaseException) -> str:
-    """Message lisible, y compris pour les erreurs groupées levées par le client MCP."""
-    while isinstance(e, BaseExceptionGroup) and e.exceptions:
-        e = e.exceptions[0]
-    if "Connect" in type(e).__name__:
-        return ("Un service ne répond pas. Vérifie que les serveurs MCP (ports 8001 et 8002) "
-                "et Ollama (port 11434) sont lancés.")
-    return f"{type(e).__name__} : {e}"
-
-
 async def _executer(demande: dict, entree, afficher):
     app = get_graphe()
     # l'utilisateur est celui qui a posé la question : il ne change pas pendant l'approbation
@@ -66,7 +57,7 @@ def lancer(demande: dict, entree, titre: str):
             asyncio.run(_executer(demande, entree, st.write))
             statut.update(label="Terminé", state="complete")
         except Exception as e:
-            demande["erreur"] = _message_erreur(e)
+            demande["erreur"] = message_erreur(e)
             demande["attente"] = None
             statut.update(label="Échec", state="error")
 
@@ -96,6 +87,13 @@ def afficher_resultat(demande: dict):
     if v.get("reponse_doc"):
         st.markdown("**Documentation**")
         st.markdown(v["reponse_doc"])
+    if v.get("sources"):
+        st.caption(f"⚠️ {AVERTISSEMENT}")
+        with st.expander(f"Sources citées ({len(v['sources'])}) : à relire avant d'agir"):
+            for s in v["sources"]:
+                st.markdown(f"**[{s['numero']}] {s['titre']}**, page {s['page']} (version {s['version']})")
+                st.caption(f"{s['document']} · score {s['score']}")
+                st.text(" ".join(s["texte"].split()))     # passage complet, pour vérifier la réponse
     if v.get("historique"):
         st.markdown(f"**Historique de {v.get('equipment_id')}**")
         interventions = _liste(v["historique"])
@@ -181,6 +179,6 @@ if question:
         st.caption(utilisateur)
         st.markdown(question)
     with st.chat_message("assistant"):
-        lancer(demande, {"question": question}, "Traitement de la demande (environ une minute)...")
+        lancer(demande, {"question": question}, "Traitement de la demande...")
     demandes.append(demande)
     st.rerun()
