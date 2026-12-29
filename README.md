@@ -110,7 +110,7 @@ maintenance validé par un humain), clients web / Telegram / Discord, sécurité
 - [x] 2.2 RAG agentique avec LangGraph (+ LangGraph Studio)
 - [x] 2.3 Serveur MCP (tools de MaintiDoc) testé avec l'inspector
 - [x] 2.4 Agent client MCP en streamable-http (+ n8n)
-- [ ] 2.5 Orchestrateur multi-agents (documentation, historique, ticket HITL)
+- [x] 2.5 Orchestrateur multi-agents (documentation, historique, ticket HITL)
 - [ ] 2.6 Interface Streamlit et README final
 ## Suite du projet
 
