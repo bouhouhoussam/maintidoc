@@ -36,7 +36,7 @@
         "priorite": "moyenne",
         "bloquant": false
       },
-      "sortie": "```json\n{\n  \"categorie\": \"electrique\",\n  \"priorite\": \"basse\",\n  \"bloquant\": true\n}\n```",
+      "sortie": "```json\n{\n  \"categorie\": \"electrique\",\n  \"priorite\": \"haute\",\n  \"bloquant\": true\n}\n```",
       "exact": false
     },
     {
@@ -56,7 +56,7 @@
         "priorite": "moyenne",
         "bloquant": false
       },
-      "sortie": "```json\n{\n  \"categorie\": \"vibration_bruit\",\n  \"priorite\": \"basse\",\n  \"bloquant\": true\n}\n```",
+      "sortie": "```json\n{\n  \"categorie\": \"fuite\",\n  \"priorite\": \"haute\",\n  \"bloquant\": true\n}\n```",
       "exact": false
     },
     {
@@ -106,7 +106,7 @@
         "priorite": "moyenne",
         "bloquant": false
       },
-      "sortie": "```json\n{\n  \"categorie\": \"fuite\",\n  \"priorite\": \"basse\",\n  \"bloquant\": true\n}\n```",
+      "sortie": "```json\n{\n  \"categorie\": \"fuite\",\n  \"priorite\": \"haute\",\n  \"bloquant\": true\n}\n```",
       "exact": false
     },
     {
@@ -156,7 +156,7 @@
         "priorite": "moyenne",
         "bloquant": false
       },
-      "sortie": "```json\n{\n  \"categorie\": \"filtration\",\n  \"priorite\": \"basse\",\n  \"bloquant\": true\n}\n```",
+      "sortie": "```json\n{\n  \"categorie\": \"fuite\",\n  \"priorite\": \"haute\",\n  \"bloquant\": true\n}\n```",
       "exact": false
     },
     {
@@ -166,7 +166,7 @@
         "priorite": "moyenne",
         "bloquant": false
       },
-      "sortie": "```json\n{\n  \"categorie\": \"pression_debit\",\n  \"priorite\": \"basse\",\n  \"bloquant\": true\n}\n```",
+      "sortie": "```json\n{\n  \"categorie\": \"pression_debit\",\n  \"priorite\": \"haute\",\n  \"bloquant\": true\n}\n```",
       "exact": false
     },
     {
@@ -176,7 +176,7 @@
         "priorite": "haute",
         "bloquant": true
       },
-      "sortie": "```json\n{\n  \"categorie\": \"surchauffe\",\n  \"priorite\": \"haute\",\n  \"bloquant\": true\n}\n```",
+      "sortie": "```json\n{\n  \"categorie\": \"fuite\",\n  \"priorite\": \"haute\",\n  \"bloquant\": true\n}\n```",
       "exact": false
     },
     {
@@ -186,7 +186,7 @@
         "priorite": "haute",
         "bloquant": false
       },
-      "sortie": "```json\n{\n  \"categorie\": \"pression_debit\",\n  \"priorite\": \"basse\",\n  \"bloquant\": true\n}\n```",
+      "sortie": "```json\n{\n  \"categorie\": \"pression_debit\",\n  \"priorite\": \"haute\",\n  \"bloquant\": true\n}\n```",
       "exact": false
     },
     {
@@ -206,7 +206,7 @@
         "priorite": "moyenne",
         "bloquant": false
       },
-      "sortie": "```json\n{\n  \"categorie\": \"pression_debit\",\n  \"priorite\": \"basse\",\n  \"bloquant\": true\n}\n```",
+      "sortie": "```json\n{\n  \"categorie\": \"pression_debit\",\n  \"priorite\": \"basse\",\n  \"bloquant\": false\n}\n```",
       "exact": false
     },
     {
@@ -216,7 +216,7 @@
         "priorite": "haute",
         "bloquant": true
       },
-      "sortie": "```json\n{\n  \"categorie\": \"vibration_bruit\",\n  \"priorite\": \"basse\",\n  \"bloquant\": true\n}\n```",
+      "sortie": "```json\n{\n  \"categorie\": \"vibration_bruit\",\n  \"priorite\": \"basse\",\n  \"bloquant\": false\n}\n```",
       "exact": false
     },
     {
@@ -236,7 +236,7 @@
         "priorite": "basse",
         "bloquant": false
       },
-      "sortie": "```json\n{\n  \"categorie\": \"electrique\",\n  \"priorite\": \"basse\",\n  \"bloquant\": true\n}\n```",
+      "sortie": "```json\n{\n  \"categorie\": \"electrique\",\n  \"priorite\": \"haute\",\n  \"bloquant\": true\n}\n```",
       "exact": false
     },
     {
@@ -246,7 +246,7 @@
         "priorite": "moyenne",
         "bloquant": false
       },
-      "sortie": "```json\n{\n  \"categorie\": \"vibration_bruit\",\n  \"priorite\": \"basse\",\n  \"bloquant\": true\n}\n```",
+      "sortie": "```json\n{\n  \"categorie\": \"fuite\",\n  \"priorite\": \"basse\",\n  \"bloquant\": false\n}\n```",
       "exact": false
     },
     {
@@ -256,7 +256,7 @@
         "priorite": "moyenne",
         "bloquant": false
       },
-      "sortie": "```json\n{\n  \"categorie\": \"electrique\",\n  \"priorite\": \"basse\",\n  \"bloquant\": true\n}\n```",
+      "sortie": "```json\n{\n  \"categorie\": \"electrique\",\n  \"priorite\": \"haute\",\n  \"bloquant\": true\n}\n```",
       "exact": false
     },
     {
@@ -266,7 +266,7 @@
         "priorite": "basse",
         "bloquant": false
       },
-      "sortie": "```json\n{\n  \"categorie\": \"filtration\",\n  \"priorite\": \"basse\",\n  \"bloquant\": true\n}\n```",
+      "sortie": "```json\n{\n  \"categorie\": \"filtration\",\n  \"priorite\": \"basse\",\n  \"bloquant\": false\n}\n```",
       "exact": false
     },
     {
@@ -276,7 +276,7 @@
         "priorite": "moyenne",
         "bloquant": false
       },
-      "sortie": "```json\n{\n  \"categorie\": \"filtration\",\n  \"priorite\": \"basse\",\n  \"bloquant\": true\n}\n```",
+      "sortie": "```json\n{\n  \"categorie\": \"filtration\",\n  \"priorite\": \"haute\",\n  \"bloquant\": true\n}\n```",
       "exact": false
     },
     {
@@ -286,7 +286,7 @@
         "priorite": "haute",
         "bloquant": false
       },
-      "sortie": "```json\n{\n  \"categorie\": \"pression_debit\",\n  \"priorite\": \"basse\",\n  \"bloquant\": true\n}\n```",
+      "sortie": "```json\n{\n  \"categorie\": \"pression_debit\",\n  \"priorite\": \"haute\",\n  \"bloquant\": true\n}\n```",
       "exact": false
     },
     {
@@ -296,7 +296,7 @@
         "priorite": "haute",
         "bloquant": true
       },
-      "sortie": "```json\n{\n  \"categorie\": \"lubrification\",\n  \"priorite\": \"basse\",\n  \"bloquant\": true\n}\n```",
+      "sortie": "```json\n{\n  \"categorie\": \"lubrification\",\n  \"priorite\": \"haute\",\n  \"bloquant\": true\n}\n```",
       "exact": false
     },
     {
@@ -306,7 +306,7 @@
         "priorite": "moyenne",
         "bloquant": false
       },
-      "sortie": "```json\n{\n  \"categorie\": \"lubrification\",\n  \"priorite\": \"basse\",\n  \"bloquant\": true\n}\n```",
+      "sortie": "```json\n{\n  \"categorie\": \"lubrification\",\n  \"priorite\": \"basse\",\n  \"bloquant\": false\n}\n```",
       "exact": false
     },
     {
@@ -316,7 +316,7 @@
         "priorite": "basse",
         "bloquant": false
       },
-      "sortie": "```json\n{\n  \"categorie\": \"filtration\",\n  \"priorite\": \"basse\",\n  \"bloquant\": true\n}\n```",
+      "sortie": "```json\n{\n  \"categorie\": \"filtration\",\n  \"priorite\": \"basse\",\n  \"bloquant\": false\n}\n```",
       "exact": false
     },
     {
@@ -326,7 +326,7 @@
         "priorite": "moyenne",
         "bloquant": false
       },
-      "sortie": "```json\n{\n  \"categorie\": \"filtration\",\n  \"priorite\": \"basse\",\n  \"bloquant\": true\n}\n```",
+      "sortie": "```json\n{\n  \"categorie\": \"fuite\",\n  \"priorite\": \"haute\",\n  \"bloquant\": true\n}\n```",
       "exact": false
     },
     {
@@ -336,7 +336,7 @@
         "priorite": "haute",
         "bloquant": true
       },
-      "sortie": "```json\n{\n  \"categorie\": \"surchauffe\",\n  \"priorite\": \"basse\",\n  \"bloquant\": true\n}\n```",
+      "sortie": "```json\n{\n  \"categorie\": \"fuite\",\n  \"priorite\": \"haute\",\n  \"bloquant\": true\n}\n```",
       "exact": false
     },
     {
@@ -346,7 +346,7 @@
         "priorite": "moyenne",
         "bloquant": false
       },
-      "sortie": "```json\n{\n  \"categorie\": \"filtration\",\n  \"priorite\": \"basse\",\n  \"bloquant\": true\n}\n```",
+      "sortie": "```json\n{\n  \"categorie\": \"fuite\",\n  \"priorite\": \"haute\",\n  \"bloquant\": true\n}\n```",
       "exact": false
     },
     {
@@ -366,7 +366,7 @@
         "priorite": "basse",
         "bloquant": false
       },
-      "sortie": "```json\n{\n  \"categorie\": \"electrique\",\n  \"priorite\": \"basse\",\n  \"bloquant\": true\n}\n```",
+      "sortie": "```json\n{\n  \"categorie\": \"electrique\",\n  \"priorite\": \"basse\",\n  \"bloquant\": false\n}\n```",
       "exact": false
     },
     {
@@ -376,7 +376,7 @@
         "priorite": "haute",
         "bloquant": false
       },
-      "sortie": "```json\n{\n  \"categorie\": \"lubrification\",\n  \"priorite\": \"basse\",\n  \"bloquant\": true\n}\n```",
+      "sortie": "```json\n{\n  \"categorie\": \"fuite\",\n  \"priorite\": \"haute\",\n  \"bloquant\": true\n}\n```",
       "exact": false
     },
     {
@@ -386,7 +386,7 @@
         "priorite": "moyenne",
         "bloquant": false
       },
-      "sortie": "```json\n{\n  \"categorie\": \"lubrification\",\n  \"priorite\": \"basse\",\n  \"bloquant\": true\n}\n```",
+      "sortie": "```json\n{\n  \"categorie\": \"fuite\",\n  \"priorite\": \"haute\",\n  \"bloquant\": true\n}\n```",
       "exact": false
     },
     {
@@ -396,7 +396,7 @@
         "priorite": "basse",
         "bloquant": false
       },
-      "sortie": "```json\n{\n  \"categorie\": \"lubrification\",\n  \"priorite\": \"basse\",\n  \"bloquant\": true\n}\n```",
+      "sortie": "```json\n{\n  \"categorie\": \"fuite\",\n  \"priorite\": \"haute\",\n  \"bloquant\": true\n}\n```",
       "exact": false
     },
     {

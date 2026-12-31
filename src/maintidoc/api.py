@@ -14,6 +14,7 @@ from pydantic import BaseModel, Field
 
 from maintidoc.identites import utilisateur_du_jeton
 from maintidoc.orchestrateur import AVERTISSEMENT, _outils_maintenance, _texte_outil, creer_graphe, message_erreur
+from maintidoc.tri import Classement, description_finale
 
 app = FastAPI(title="MaintiDoc", version="1.0",
               description="Assistant documentaire de maintenance. Un ticket n'est créé qu'après approbation humaine.")
@@ -38,7 +39,8 @@ class Source(BaseModel):
 class Brouillon(BaseModel):
     equipment_id: str
     title: str
-    description: str
+    classement: Classement
+    description: str = Field(description="Texte exact du ticket, classement compris")
 
 
 class Reponse(BaseModel):
@@ -52,6 +54,7 @@ class Reponse(BaseModel):
 
 class Decision(BaseModel):
     approuve: bool
+    classement: Classement | None = Field(None, description="Classement corrigé par l'humain, sinon celui du brouillon")
 
 
 # ---------- sécurité ----------
@@ -78,7 +81,7 @@ async def _executer(demande_id: str, utilisateur: str, entree) -> Reponse:
     if etat.next:                                   # en pause : un humain doit décider
         en_attente[demande_id] = utilisateur
         return Reponse(demande_id=demande_id, statut="approbation_requise", reponse=v.get("reponse_doc"),
-                       sources=v.get("sources") or [], brouillon=v["brouillon"])
+                       sources=v.get("sources") or [], brouillon={**v["brouillon"], "description": description_finale(v["brouillon"])})
     return Reponse(demande_id=demande_id, statut="terminee", reponse=v["reponse"], sources=v.get("sources") or [])
 
 
@@ -101,7 +104,8 @@ async def decider(demande_id: str, corps: Decision, utilisateur: Utilisateur):
     if en_attente.get(demande_id) != utilisateur:
         raise HTTPException(404, "Aucune demande en attente avec cet identifiant")
     del en_attente[demande_id]
-    return await _executer(demande_id, utilisateur, Command(resume={"approuve": corps.approuve}))
+    decision = corps.model_dump(exclude_none=True)
+    return await _executer(demande_id, utilisateur, Command(resume=decision))
 
 
 async def _lire(outil: str, equipement: str, utilisateur: str) -> list[dict]:

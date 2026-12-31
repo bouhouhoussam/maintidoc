@@ -9,6 +9,7 @@ from langgraph.types import Command
 
 from maintidoc.identites import JETONS
 from maintidoc.orchestrateur import AVERTISSEMENT, creer_graphe, message_erreur
+from maintidoc.tri import CATEGORIES, PRIORITES, description_finale
 
 NOMS_ETAPES = {
     "analyser": "🧭 Analyse de la demande",
@@ -62,10 +63,10 @@ def lancer(demande: dict, entree, titre: str):
             statut.update(label="Échec", state="error")
 
 
-def decider(demande: dict, approuve: bool):
+def decider(demande: dict, decision: dict):
     """Clic sur un bouton : la décision est enregistrée une seule fois, puis le workflow reprend."""
     if demande["attente"]:
-        demande["decision"] = approuve
+        demande["decision"] = decision
         demande["attente"] = None
 
 
@@ -127,14 +128,25 @@ def afficher_approbation(demande: dict):
         st.subheader("🙋 Validation humaine requise")
         st.write(f"Aucun ticket n'est encore créé. Voici le contenu exact qui sera envoyé "
                  f"au nom de **{demande['utilisateur']}** :")
+        # classement proposé par le modèle fine-tuné : l'humain peut le corriger avant d'approuver
+        st.caption("Classement proposé par le modèle fine-tuné : corrigez-le si besoin, surtout la priorité.")
+        c, cle_c = b["classement"], demande["thread"]
+        c1, c2, c3 = st.columns(3)
+        classement = {
+            "categorie": c1.selectbox("Catégorie", CATEGORIES, CATEGORIES.index(c["categorie"]), key=f"cat-{cle_c}"),
+            "priorite": c2.selectbox("Priorité", PRIORITES, PRIORITES.index(c["priorite"]), key=f"prio-{cle_c}"),
+            "bloquant": c3.selectbox("Équipement bloqué", [False, True], int(c["bloquant"]), key=f"bloq-{cle_c}",
+                                     format_func=lambda v: "oui" if v else "non")}
+        b = {**b, "classement": classement}
+        b["description"] = description_finale(b)
         for nom, cle in (("Équipement", "equipment_id"), ("Titre", "title"), ("Description", "description")):
             st.caption(nom)
             st.code(b[cle], language=None, wrap_lines=True)
         gauche, droite = st.columns(2)
         gauche.button("✅ Approuver et créer le ticket", type="primary", width="stretch",
-                      key=f"oui-{demande['thread']}", on_click=decider, args=(demande, True))
+                      key=f"oui-{demande['thread']}", on_click=decider, args=(demande, {"approuve": True, "classement": classement}))
         droite.button("❌ Annuler", width="stretch",
-                      key=f"non-{demande['thread']}", on_click=decider, args=(demande, False))
+                      key=f"non-{demande['thread']}", on_click=decider, args=(demande, {"approuve": False}))
 
 
 # ---------- page ----------
@@ -162,9 +174,9 @@ for demande in demandes:
         st.markdown(demande["question"])
     with st.chat_message("assistant"):
         if "decision" in demande:                # reprise après le clic
-            approuve = demande.pop("decision")
-            lancer(demande, Command(resume={"approuve": approuve}),
-                   "Création du ticket..." if approuve else "Annulation...")
+            decision = demande.pop("decision")
+            lancer(demande, Command(resume=decision),
+                   "Création du ticket..." if decision["approuve"] else "Annulation...")
             st.rerun()
         afficher_resultat(demande)
         if demande["attente"]:

@@ -14,6 +14,7 @@ from pydantic import BaseModel, Field, ValidationError
 
 from maintidoc.approbation import signer
 from maintidoc.identites import JETONS
+from maintidoc.tri import Classement, classer, description_finale
 
 URL_DOCS = "http://127.0.0.1:8001/mcp"           # serveur MCP documentaire (mcp_server.py)
 URL_MAINTENANCE = "http://127.0.0.1:8002/mcp"    # serveur MCP de maintenance (mcp_maintenance.py)
@@ -206,8 +207,13 @@ async def brouillon(etat: Etat):
     if not ticket or not ticket.necessaire or not ticket.titre.strip():
         return {"brouillon": None, "notes": etat.get("notes", []) + [
             "Aucun ticket proposé. Sortie brute du modèle : " + brut[:300]]}
-    return {"brouillon": {"equipment_id": etat["equipment_id"], "title": ticket.titre[:80],
-                          "description": ticket.description}}
+    classement, notes = await classer(etat["question"]), etat.get("notes", [])
+    if classement is None:
+        classement = Classement(categorie="autre", priorite="moyenne", bloquant=False)
+        notes = notes + ["Classement automatique indisponible : choisis toi-même la catégorie et la priorité."]
+    return {"notes": notes, "brouillon": {
+        "equipment_id": etat["equipment_id"], "title": ticket.titre[:80],
+        "description": ticket.description, "classement": classement.model_dump()}}
 
 
 def apres_brouillon(etat: Etat):
@@ -219,7 +225,9 @@ def approbation(etat: Etat):
     decision = interrupt({"action": "approbation_ticket", "brouillon": etat["brouillon"],
                           "tickets_ouverts": etat.get("tickets_ouverts", "")})
     if isinstance(decision, dict) and decision.get("approuve"):
-        brouillon_final = {**etat["brouillon"], **{k: v for k, v in decision.items() if k in ("title", "description")}}
+        brouillon_final = {**etat["brouillon"],
+                           **{k: v for k, v in decision.items() if k in ("title", "description", "classement")}}
+        Classement.model_validate(brouillon_final["classement"])      # refuse un classement inconnu
         return {"brouillon": brouillon_final}            # le contenu approuvé est le contenu final
     return {"brouillon": None, "notes": etat.get("notes", []) + ["Création du ticket annulée par l'utilisateur."]}
 
@@ -232,9 +240,10 @@ async def creer_ticket(etat: Etat, config: RunnableConfig):
     """Crée le ticket avec un jeton signé par l'application, valable pour ce contenu exact."""
     utilisateur = _utilisateur(config)
     b = etat["brouillon"]
-    jeton = signer(utilisateur, b["equipment_id"], b["title"], b["description"])
+    contenu = {"equipment_id": b["equipment_id"], "title": b["title"], "description": description_finale(b)}
+    jeton = signer(utilisateur, **contenu)
     outils = await _outils_maintenance(utilisateur)
-    res = _texte_outil(await outils["create_ticket"].ainvoke({**b, "approval_token": jeton}))
+    res = _texte_outil(await outils["create_ticket"].ainvoke({**contenu, "approval_token": jeton}))
     return {"ticket": res}
 
 
@@ -317,7 +326,7 @@ async def traiter(app, question: str, utilisateur: str = "alice", thread_id: str
         demande = etat.tasks[0].interrupts[0].value          # en pause : validation humaine
         b = demande["brouillon"]
         print(f"\n[VALIDATION HUMAINE] Brouillon de ticket pour {b['equipment_id']}\n"
-              f"  Titre : {b['title']}\n  Description : {b['description']}")
+              f"  Titre : {b['title']}\n  Description : {description_finale(b)}")
         choix = input("Approuver la création de ce ticket ? (o/n) : ").strip().lower()
         entree = Command(resume={"approuve": choix == "o"})
 

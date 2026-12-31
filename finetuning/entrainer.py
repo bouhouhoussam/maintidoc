@@ -1,4 +1,4 @@
-"""Fine-tuning LoRA : modèle de base évalué, entraînement, adaptateur évalué, puis fusion évaluée."""
+"""Fine-tuning LoRA : entraînement, sauvegarde de l'adaptateur, puis fusion. Mesure : evaluer.py."""
 import math
 import os
 
@@ -6,7 +6,7 @@ os.environ["USE_HUB_KERNELS"] = "NO"        # les kernels du Hub exigent triton,
 
 import matplotlib
 import torch
-from commun import ADAPTATEUR, BASE, FUSIONNE, ICI, RESULTATS, charger, evaluer
+from commun import ADAPTATEUR, BASE, FUSIONNE, ICI, RESULTATS, charger
 from datasets import Dataset
 from peft import LoraConfig
 from transformers import AutoModelForCausalLM, AutoTokenizer
@@ -22,25 +22,11 @@ tokenizer = AutoTokenizer.from_pretrained(BASE)
 modele = AutoModelForCausalLM.from_pretrained(BASE, dtype=torch.bfloat16, use_kernels=False).to("cuda")
 
 
-def predicteur(m):
-    def predire(messages):
-        texte = tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
-        entree = tokenizer(texte, return_tensors="pt", add_special_tokens=False).to("cuda")
-        with torch.no_grad():
-            sortie = m.generate(**entree, max_new_tokens=64, do_sample=False, temperature=None,
-                                top_p=None, top_k=None, pad_token_id=tokenizer.pad_token_id)
-        return tokenizer.decode(sortie[0][entree["input_ids"].shape[1]:], skip_special_tokens=True).strip()
-    return predire
-
-
 # prompt / completion : la loss n'est calculée que sur la réponse JSON
 def jeu(partie):
     return Dataset.from_list([{"prompt": e["messages"][:2], "completion": e["messages"][2:]}
                               for e in charger(partie)])
 
-
-test = charger("test")
-evaluer(predicteur(modele.eval()), test, "1_qwen2.5-1.5b_base")
 
 trainer = SFTTrainer(
     model=modele, processing_class=tokenizer, train_dataset=jeu("train"), eval_dataset=jeu("val"),
@@ -74,12 +60,7 @@ meilleure = trainer.evaluate()["eval_loss"]
 print(f"eval_loss {meilleure:.4f} | perplexité {math.exp(meilleure):.3f}")
 trainer.save_model(str(ADAPTATEUR))
 tokenizer.save_pretrained(str(ADAPTATEUR))
-evaluer(predicteur(trainer.model.eval()), test, "2_qwen2.5-1.5b_lora")
 
 # fusion : l'adaptateur est ajouté aux poids, le modèle se charge ensuite sans PEFT
 trainer.model.merge_and_unload().save_pretrained(str(FUSIONNE))
 tokenizer.save_pretrained(str(FUSIONNE))
-del trainer, modele
-torch.cuda.empty_cache()
-fusionne = AutoModelForCausalLM.from_pretrained(str(FUSIONNE), dtype=torch.bfloat16, use_kernels=False).to("cuda")
-evaluer(predicteur(fusionne.eval()), test, "3_qwen2.5-1.5b_fusionne")

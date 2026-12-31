@@ -1,0 +1,413 @@
+{
+  "modele": "5_ollama_q8",
+  "exemples": 40,
+  "metriques": {
+    "json_valide": 100.0,
+    "categorie": 77.5,
+    "priorite": 77.5,
+    "bloquant": 87.5,
+    "exact": 50.0
+  },
+  "details": [
+    {
+      "texte": "ya de l'eau partout autour de la pompe, on a du tout couper",
+      "attendu": {
+        "categorie": "fuite",
+        "priorite": "haute",
+        "bloquant": true
+      },
+      "sortie": "{\"categorie\": \"fuite\", \"priorite\": \"haute\", \"bloquant\": false}",
+      "exact": false
+    },
+    {
+      "texte": "Ça suinte un peu au niveau du raccord d'aspiration, rien de méchant",
+      "attendu": {
+        "categorie": "fuite",
+        "priorite": "basse",
+        "bloquant": false
+      },
+      "sortie": "{\"categorie\": \"fuite\", \"priorite\": \"basse\", \"bloquant\": false}",
+      "exact": true
+    },
+    {
+      "texte": "L'électrovanne perd de l'air même quand elle est fermée",
+      "attendu": {
+        "categorie": "fuite",
+        "priorite": "moyenne",
+        "bloquant": false
+      },
+      "sortie": "{\"categorie\": \"electrique\", \"priorite\": \"moyenne\", \"bloquant\": false}",
+      "exact": false
+    },
+    {
+      "texte": "Fuite de produit chaud vers le passage piéton",
+      "attendu": {
+        "categorie": "fuite",
+        "priorite": "haute",
+        "bloquant": false
+      },
+      "sortie": "{\"categorie\": \"fuite\", \"priorite\": \"haute\", \"bloquant\": false}",
+      "exact": true
+    },
+    {
+      "texte": "Le joint de la culasse du compresseur laisse passer de l'air",
+      "attendu": {
+        "categorie": "fuite",
+        "priorite": "moyenne",
+        "bloquant": false
+      },
+      "sortie": "{\"categorie\": \"fuite\", \"priorite\": \"moyenne\", \"bloquant\": false}",
+      "exact": true
+    },
+    {
+      "texte": "La pompe fait un raffut pas possible depuis ce matin mais elle tourne",
+      "attendu": {
+        "categorie": "vibration_bruit",
+        "priorite": "moyenne",
+        "bloquant": false
+      },
+      "sortie": "{\"categorie\": \"vibration_bruit\", \"priorite\": \"moyenne\", \"bloquant\": false}",
+      "exact": true
+    },
+    {
+      "texte": "Vibration légère ressentie en posant la main, dans les limites du constructeur",
+      "attendu": {
+        "categorie": "vibration_bruit",
+        "priorite": "basse",
+        "bloquant": false
+      },
+      "sortie": "{\"categorie\": \"vibration_bruit\", \"priorite\": \"basse\", \"bloquant\": false}",
+      "exact": true
+    },
+    {
+      "texte": "Un bruit d'explosion puis plus rien, le compresseur est mort",
+      "attendu": {
+        "categorie": "vibration_bruit",
+        "priorite": "haute",
+        "bloquant": true
+      },
+      "sortie": "{\"categorie\": \"vibration_bruit\", \"priorite\": \"haute\", \"bloquant\": true}",
+      "exact": true
+    },
+    {
+      "texte": "La pompe se déplace sur son socle tellement elle vibre",
+      "attendu": {
+        "categorie": "vibration_bruit",
+        "priorite": "haute",
+        "bloquant": false
+      },
+      "sortie": "{\"categorie\": \"vibration_bruit\", \"priorite\": \"moyenne\", \"bloquant\": false}",
+      "exact": false
+    },
+    {
+      "texte": "On dirait qu'il y a des graviers qui passent dans la roue",
+      "attendu": {
+        "categorie": "vibration_bruit",
+        "priorite": "moyenne",
+        "bloquant": false
+      },
+      "sortie": "{\"categorie\": \"autre\", \"priorite\": \"moyenne\", \"bloquant\": false}",
+      "exact": false
+    },
+    {
+      "texte": "Le bloc de compression est monté à 120 °C, alarme rouge",
+      "attendu": {
+        "categorie": "surchauffe",
+        "priorite": "haute",
+        "bloquant": false
+      },
+      "sortie": "{\"categorie\": \"surchauffe\", \"priorite\": \"haute\", \"bloquant\": false}",
+      "exact": true
+    },
+    {
+      "texte": "Compresseur en rade, défaut température, il refuse de repartir",
+      "attendu": {
+        "categorie": "surchauffe",
+        "priorite": "haute",
+        "bloquant": true
+      },
+      "sortie": "{\"categorie\": \"surchauffe\", \"priorite\": \"haute\", \"bloquant\": true}",
+      "exact": true
+    },
+    {
+      "texte": "Le moteur est plus chaud que celui d'à côté, à regarder",
+      "attendu": {
+        "categorie": "surchauffe",
+        "priorite": "moyenne",
+        "bloquant": false
+      },
+      "sortie": "{\"categorie\": \"surchauffe\", \"priorite\": \"moyenne\", \"bloquant\": false}",
+      "exact": true
+    },
+    {
+      "texte": "Il fait un peu chaud près du compresseur en été",
+      "attendu": {
+        "categorie": "surchauffe",
+        "priorite": "basse",
+        "bloquant": false
+      },
+      "sortie": "{\"categorie\": \"surchauffe\", \"priorite\": \"basse\", \"bloquant\": false}",
+      "exact": true
+    },
+    {
+      "texte": "L'eau de refroidissement ressort trop chaude",
+      "attendu": {
+        "categorie": "surchauffe",
+        "priorite": "moyenne",
+        "bloquant": false
+      },
+      "sortie": "{\"categorie\": \"surchauffe\", \"priorite\": \"moyenne\", \"bloquant\": false}",
+      "exact": true
+    },
+    {
+      "texte": "On perd 1 bar entre la cuve et l'atelier",
+      "attendu": {
+        "categorie": "pression_debit",
+        "priorite": "moyenne",
+        "bloquant": false
+      },
+      "sortie": "{\"categorie\": \"pression_debit\", \"priorite\": \"moyenne\", \"bloquant\": false}",
+      "exact": true
+    },
+    {
+      "texte": "La pompe n'envoie plus rien, la cuve se vide et l'usine est à l'arrêt",
+      "attendu": {
+        "categorie": "pression_debit",
+        "priorite": "haute",
+        "bloquant": true
+      },
+      "sortie": "{\"categorie\": \"pression_debit\", \"priorite\": \"haute\", \"bloquant\": true}",
+      "exact": true
+    },
+    {
+      "texte": "Pression à 12 bars alors que la limite est à 10",
+      "attendu": {
+        "categorie": "pression_debit",
+        "priorite": "haute",
+        "bloquant": false
+      },
+      "sortie": "{\"categorie\": \"pression_debit\", \"priorite\": \"moyenne\", \"bloquant\": false}",
+      "exact": false
+    },
+    {
+      "texte": "Le manomètre bouge d'un poil, à contrôler un de ces jours",
+      "attendu": {
+        "categorie": "pression_debit",
+        "priorite": "basse",
+        "bloquant": false
+      },
+      "sortie": "{\"categorie\": \"vibration_bruit\", \"priorite\": \"basse\", \"bloquant\": false}",
+      "exact": false
+    },
+    {
+      "texte": "Il faut deux fois plus de temps pour remplir le réservoir",
+      "attendu": {
+        "categorie": "pression_debit",
+        "priorite": "moyenne",
+        "bloquant": false
+      },
+      "sortie": "{\"categorie\": \"pression_debit\", \"priorite\": \"moyenne\", \"bloquant\": false}",
+      "exact": true
+    },
+    {
+      "texte": "J'appuie sur marche et rien ne se passe",
+      "attendu": {
+        "categorie": "electrique",
+        "priorite": "haute",
+        "bloquant": true
+      },
+      "sortie": "{\"categorie\": \"electrique\", \"priorite\": \"haute\", \"bloquant\": false}",
+      "exact": false
+    },
+    {
+      "texte": "Prise d'alimentation noircie et odeur de plastique brûlé",
+      "attendu": {
+        "categorie": "electrique",
+        "priorite": "haute",
+        "bloquant": false
+      },
+      "sortie": "{\"categorie\": \"electrique\", \"priorite\": \"haute\", \"bloquant\": false}",
+      "exact": true
+    },
+    {
+      "texte": "Le compteur d'heures n'affiche plus rien, le reste marche",
+      "attendu": {
+        "categorie": "electrique",
+        "priorite": "basse",
+        "bloquant": false
+      },
+      "sortie": "{\"categorie\": \"electrique\", \"priorite\": \"moyenne\", \"bloquant\": false}",
+      "exact": false
+    },
+    {
+      "texte": "Le voyant orange est revenu sur la pompe",
+      "attendu": {
+        "categorie": "electrique",
+        "priorite": "moyenne",
+        "bloquant": false
+      },
+      "sortie": "{\"categorie\": \"electrique\", \"priorite\": \"basse\", \"bloquant\": false}",
+      "exact": false
+    },
+    {
+      "texte": "La sonde de température donne n'importe quoi",
+      "attendu": {
+        "categorie": "electrique",
+        "priorite": "moyenne",
+        "bloquant": false
+      },
+      "sortie": "{\"categorie\": \"surchauffe\", \"priorite\": \"moyenne\", \"bloquant\": false}",
+      "exact": false
+    },
+    {
+      "texte": "Vidange à faire avant la fin du trimestre",
+      "attendu": {
+        "categorie": "lubrification",
+        "priorite": "basse",
+        "bloquant": false
+      },
+      "sortie": "{\"categorie\": \"lubrification\", \"priorite\": \"basse\", \"bloquant\": false}",
+      "exact": true
+    },
+    {
+      "texte": "L'huile ressemble à du lait",
+      "attendu": {
+        "categorie": "lubrification",
+        "priorite": "moyenne",
+        "bloquant": false
+      },
+      "sortie": "{\"categorie\": \"lubrification\", \"priorite\": \"haute\", \"bloquant\": false}",
+      "exact": false
+    },
+    {
+      "texte": "Voyant pression d'huile rouge, le compresseur tourne encore",
+      "attendu": {
+        "categorie": "lubrification",
+        "priorite": "haute",
+        "bloquant": false
+      },
+      "sortie": "{\"categorie\": \"pression_debit\", \"priorite\": \"basse\", \"bloquant\": false}",
+      "exact": false
+    },
+    {
+      "texte": "Roulement grippé faute de graisse, arbre bloqué",
+      "attendu": {
+        "categorie": "lubrification",
+        "priorite": "haute",
+        "bloquant": true
+      },
+      "sortie": "{\"categorie\": \"vibration_bruit\", \"priorite\": \"haute\", \"bloquant\": false}",
+      "exact": false
+    },
+    {
+      "texte": "On remet de l'huile tous les deux jours, c'est anormal",
+      "attendu": {
+        "categorie": "lubrification",
+        "priorite": "moyenne",
+        "bloquant": false
+      },
+      "sortie": "{\"categorie\": \"lubrification\", \"priorite\": \"moyenne\", \"bloquant\": false}",
+      "exact": true
+    },
+    {
+      "texte": "Le filtre est gris, il faudra le changer au prochain entretien",
+      "attendu": {
+        "categorie": "filtration",
+        "priorite": "basse",
+        "bloquant": false
+      },
+      "sortie": "{\"categorie\": \"filtration\", \"priorite\": \"basse\", \"bloquant\": false}",
+      "exact": true
+    },
+    {
+      "texte": "L'indicateur d'encrassement est passé au rouge sur l'aspiration d'air",
+      "attendu": {
+        "categorie": "filtration",
+        "priorite": "moyenne",
+        "bloquant": false
+      },
+      "sortie": "{\"categorie\": \"surchauffe\", \"priorite\": \"moyenne\", \"bloquant\": false}",
+      "exact": false
+    },
+    {
+      "texte": "Pompe stoppée, un chiffon bouche complètement l'aspiration",
+      "attendu": {
+        "categorie": "filtration",
+        "priorite": "haute",
+        "bloquant": true
+      },
+      "sortie": "{\"categorie\": \"filtration\", \"priorite\": \"haute\", \"bloquant\": false}",
+      "exact": false
+    },
+    {
+      "texte": "Il y a de l'eau dans les vérins, le sécheur ne fait plus son travail",
+      "attendu": {
+        "categorie": "filtration",
+        "priorite": "moyenne",
+        "bloquant": false
+      },
+      "sortie": "{\"categorie\": \"fuite\", \"priorite\": \"haute\", \"bloquant\": false}",
+      "exact": false
+    },
+    {
+      "texte": "Cartouche filtrante percée, de la limaille part vers les paliers",
+      "attendu": {
+        "categorie": "filtration",
+        "priorite": "haute",
+        "bloquant": false
+      },
+      "sortie": "{\"categorie\": \"filtration\", \"priorite\": \"moyenne\", \"bloquant\": false}",
+      "exact": false
+    },
+    {
+      "texte": "Le badge du local ne marche pas toujours",
+      "attendu": {
+        "categorie": "autre",
+        "priorite": "basse",
+        "bloquant": false
+      },
+      "sortie": "{\"categorie\": \"electrique\", \"priorite\": \"basse\", \"bloquant\": false}",
+      "exact": false
+    },
+    {
+      "texte": "Capot de courroie enlevé, on peut se coincer la main",
+      "attendu": {
+        "categorie": "autre",
+        "priorite": "haute",
+        "bloquant": false
+      },
+      "sortie": "{\"categorie\": \"autre\", \"priorite\": \"moyenne\", \"bloquant\": false}",
+      "exact": false
+    },
+    {
+      "texte": "Un pied du compresseur est rouillé",
+      "attendu": {
+        "categorie": "autre",
+        "priorite": "moyenne",
+        "bloquant": false
+      },
+      "sortie": "{\"categorie\": \"autre\", \"priorite\": \"moyenne\", \"bloquant\": false}",
+      "exact": true
+    },
+    {
+      "texte": "Imprimer une nouvelle étiquette pour la pompe",
+      "attendu": {
+        "categorie": "autre",
+        "priorite": "basse",
+        "bloquant": false
+      },
+      "sortie": "{\"categorie\": \"autre\", \"priorite\": \"basse\", \"bloquant\": false}",
+      "exact": true
+    },
+    {
+      "texte": "Le mur s'est effondré sur la pompe, elle est écrasée",
+      "attendu": {
+        "categorie": "autre",
+        "priorite": "haute",
+        "bloquant": true
+      },
+      "sortie": "{\"categorie\": \"autre\", \"priorite\": \"haute\", \"bloquant\": false}",
+      "exact": false
+    }
+  ]
+}

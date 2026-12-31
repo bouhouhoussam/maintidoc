@@ -9,7 +9,8 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 NOMS = {"1_qwen2.5-1.5b_base": "Qwen2.5-1.5B de base", "2_qwen2.5-1.5b_lora": "Qwen2.5-1.5B + LoRA",
-        "3_qwen2.5-1.5b_fusionne": "Qwen2.5-1.5B fusionné", "4_qwen3-4b_schema": "qwen3:4b, schéma imposé"}
+        "3_qwen2.5-1.5b_fusionne": "Qwen2.5-1.5B fusionné", "4_qwen3-4b_schema": "qwen3:4b, schéma imposé",
+        "5_ollama_q8": "LoRA dans Ollama (8 bits)"}
 
 
 def extraire(sortie: str) -> dict:
@@ -38,8 +39,8 @@ print("| Modèle | JSON valide tel quel | Catégorie | Priorité | Bloquant | To
 print("|---|---|---|---|---|---|---|")
 print("\n".join(lignes))
 
-plt.figure(figsize=(8, 4))
-barres = plt.bar(list(NOMS.values()), exacts, color=["#9aa5b1", "#2f6fab", "#2f6fab", "#d08c3f"])
+plt.figure(figsize=(9.5, 4))
+barres = plt.bar(list(NOMS.values()), exacts, color=["#9aa5b1", "#2f6fab", "#2f6fab", "#d08c3f", "#2f6fab"])
 plt.bar_label(barres, fmt="%.1f %%")
 plt.ylabel("Réponses entièrement justes (%)")
 plt.title(f"Classement de {n} signalements de test")

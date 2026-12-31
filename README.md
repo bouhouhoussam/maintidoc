@@ -155,10 +155,14 @@ contiennent qu'une figure.
 
 - [x] Données : 184 signalements de pannes de pompes et de compresseurs
 - [x] Modèle de base évalué, entraînement LoRA, adaptateur et modèle fusionné évalués
-- [ ] Modèle branché sur les tickets de MaintiDoc
+- [x] Modèle converti pour Ollama et branché sur les tickets de MaintiDoc
 
-Classement entièrement juste sur 40 signalements de test : **17,5 % avant, 57,5 % après**
+Classement entièrement juste sur 40 signalements de test : **22,5 % avant, 50 % après**
 (`qwen3:4b` sans fine-tuning : 40 %). Méthode, résultats et limites : [finetuning/README.md](finetuning/README.md).
+
+Dans l'orchestrateur, `tri.py` fait proposer par ce modèle la catégorie, la priorité et l'état bloqué ou non.
+L'humain peut les corriger avant d'approuver ; le jeton signé porte sur le texte final. Si le modèle est
+absent, le ticket reste possible et l'humain choisit lui-même.
 
 ## Étape 3 : orchestration agentique et MCP
 

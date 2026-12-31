@@ -5,8 +5,8 @@
     "json_valide": 100.0,
     "categorie": 77.5,
     "priorite": 77.5,
-    "bloquant": 95.0,
-    "exact": 57.5
+    "bloquant": 90.0,
+    "exact": 52.5
   },
   "details": [
     {
@@ -16,8 +16,8 @@
         "priorite": "haute",
         "bloquant": true
       },
-      "sortie": "{\"categorie\": \"fuite\", \"priorite\": \"haute\", \"bloquant\": true}",
-      "exact": true
+      "sortie": "{\"categorie\": \"fuite\", \"priorite\": \"haute\", \"bloquant\": false}",
+      "exact": false
     },
     {
       "texte": "Ça suinte un peu au niveau du raccord d'aspiration, rien de méchant",
@@ -46,8 +46,8 @@
         "priorite": "haute",
         "bloquant": false
       },
-      "sortie": "{\"categorie\": \"fuite\", \"priorite\": \"moyenne\", \"bloquant\": false}",
-      "exact": false
+      "sortie": "{\"categorie\": \"fuite\", \"priorite\": \"haute\", \"bloquant\": false}",
+      "exact": true
     },
     {
       "texte": "Le joint de la culasse du compresseur laisse passer de l'air",
@@ -116,8 +116,8 @@
         "priorite": "haute",
         "bloquant": false
       },
-      "sortie": "{\"categorie\": \"surchauffe\", \"priorite\": \"haute\", \"bloquant\": true}",
-      "exact": false
+      "sortie": "{\"categorie\": \"surchauffe\", \"priorite\": \"haute\", \"bloquant\": false}",
+      "exact": true
     },
     {
       "texte": "Compresseur en rade, défaut température, il refuse de repartir",
@@ -216,8 +216,8 @@
         "priorite": "haute",
         "bloquant": true
       },
-      "sortie": "{\"categorie\": \"electrique\", \"priorite\": \"haute\", \"bloquant\": true}",
-      "exact": true
+      "sortie": "{\"categorie\": \"electrique\", \"priorite\": \"haute\", \"bloquant\": false}",
+      "exact": false
     },
     {
       "texte": "Prise d'alimentation noircie et odeur de plastique brûlé",
@@ -276,8 +276,8 @@
         "priorite": "moyenne",
         "bloquant": false
       },
-      "sortie": "{\"categorie\": \"lubrification\", \"priorite\": \"moyenne\", \"bloquant\": false}",
-      "exact": true
+      "sortie": "{\"categorie\": \"lubrification\", \"priorite\": \"haute\", \"bloquant\": false}",
+      "exact": false
     },
     {
       "texte": "Voyant pression d'huile rouge, le compresseur tourne encore",
@@ -296,7 +296,7 @@
         "priorite": "haute",
         "bloquant": true
       },
-      "sortie": "{\"categorie\": \"vibration_bruit\", \"priorite\": \"moyenne\", \"bloquant\": false}",
+      "sortie": "{\"categorie\": \"vibration_bruit\", \"priorite\": \"haute\", \"bloquant\": false}",
       "exact": false
     },
     {
@@ -336,8 +336,8 @@
         "priorite": "haute",
         "bloquant": true
       },
-      "sortie": "{\"categorie\": \"filtration\", \"priorite\": \"haute\", \"bloquant\": true}",
-      "exact": true
+      "sortie": "{\"categorie\": \"filtration\", \"priorite\": \"haute\", \"bloquant\": false}",
+      "exact": false
     },
     {
       "texte": "Il y a de l'eau dans les vérins, le sécheur ne fait plus son travail",
@@ -346,7 +346,7 @@
         "priorite": "moyenne",
         "bloquant": false
       },
-      "sortie": "{\"categorie\": \"fuite\", \"priorite\": \"moyenne\", \"bloquant\": false}",
+      "sortie": "{\"categorie\": \"fuite\", \"priorite\": \"haute\", \"bloquant\": false}",
       "exact": false
     },
     {
