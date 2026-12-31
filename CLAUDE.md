@@ -39,6 +39,10 @@ https://github.com/bouhouhoussam/maintidoc. Dossier local : `C:\Users\bouho\Desk
 | `mcp_maintenance.py` | 2.5a : serveur MCP de maintenance simulé (port 8002) : `get_equipment_history`, `get_open_tickets`, `create_ticket` ; contrôle d'accès côté serveur (en-tête `Authorization: Bearer tok-alice` ou `tok-bob`), idempotence |
 | `demo_maintenance.py` | 2.5a : démonstration des 7 contrôles du serveur de maintenance |
 | `app_orchestrateur.py` | 2.6 : interface Streamlit de l'orchestrateur (approbation ou annulation du brouillon exact) |
+| `tri.py` | TP 6 : classement du ticket par le modèle fine-tuné `maintidoc-tri` (Ollama) |
+| `api.py` | API FastAPI (port 8000) : questions, photos, décision, historique, tickets |
+| `photo.py` | Étape 4 : description d'une photo (`qwen2.5vl:3b`) |
+| `bot_telegram.py` | Étape 4 : bot Telegram (aiogram), client de l'API ; `TELEGRAM_BOT_TOKEN` et `TELEGRAM_COMPTES` dans `.env` |
 | `orchestrateur.py` | 2.5b : orchestrateur LangGraph : analyser, documentaire (MCP docs), historique (MCP maintenance), brouillon de ticket, **approbation humaine (`interrupt`)**, création du ticket, réponse |
 
 ## Avancement de l'Étape 2 (checklist du README)
@@ -49,6 +53,7 @@ https://github.com/bouhouhoussam/maintidoc. Dossier local : `C:\Users\bouho\Desk
 
 ## Ce qu'il reste à faire
 
+- Étape 4 : démonstration avec un vrai compte Telegram, Docker Compose complet, environ 150 scénarios.
 - Optionnel : ajouter le graphe de l'orchestrateur dans `langgraph.json` pour LangGraph Studio.
 
 ## Contraintes du prof (feuille de route, Étape 3)

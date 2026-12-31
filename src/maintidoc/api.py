@@ -6,14 +6,15 @@ import json
 import uuid
 from typing import Annotated
 
-from fastapi import Depends, FastAPI, HTTPException
+from fastapi import Depends, FastAPI, HTTPException, Request
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.types import Command
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, ValidationError
 
 from maintidoc.identites import utilisateur_du_jeton
 from maintidoc.orchestrateur import AVERTISSEMENT, _outils_maintenance, _texte_outil, creer_graphe, message_erreur
+from maintidoc.photo import DescriptionPhoto, decrire
 from maintidoc.tri import Classement, description_finale
 
 app = FastAPI(title="MaintiDoc", version="1.0",
@@ -21,10 +22,13 @@ app = FastAPI(title="MaintiDoc", version="1.0",
 graphe = creer_graphe(InMemorySaver())
 en_attente: dict[str, str] = {}        # identifiant de la demande -> utilisateur qui doit décider
 
+TAILLE_PHOTO = 10 * 1024 * 1024
+
 
 # ---------- modèles ----------
 class Question(BaseModel):
     question: str = Field(min_length=3, max_length=1000)
+    photo: str | None = Field(None, max_length=1500, description="Description renvoyée par /photos")
 
 
 class Source(BaseModel):
@@ -94,7 +98,25 @@ def sante():
 @app.post("/questions", response_model=Reponse)
 async def poser_question(corps: Question, utilisateur: Utilisateur):
     """Lance l'orchestrateur. Si un ticket est proposé, le statut est `approbation_requise`."""
-    return await _executer(str(uuid.uuid4()), utilisateur, {"question": corps.question})
+    return await _executer(str(uuid.uuid4()), utilisateur, {"question": corps.question, "photo": corps.photo})
+
+
+@app.post("/photos", response_model=DescriptionPhoto)
+async def analyser_photo(requete: Request, utilisateur: Utilisateur):
+    """Décrit une photo (corps de la requête : l'image, 10 Mo maximum). La photo n'est pas conservée."""
+    contenu = bytearray()
+    async for morceau in requete.stream():
+        contenu += morceau
+        if len(contenu) > TAILLE_PHOTO:
+            raise HTTPException(413, "Photo trop lourde (10 Mo maximum)")
+    try:
+        return await decrire(bytes(contenu))
+    except ValidationError as e:
+        raise HTTPException(502, "Le modèle n'a pas su décrire la photo. Réessaie avec une autre.") from e
+    except ValueError as e:
+        raise HTTPException(422, str(e)) from e
+    except Exception as e:
+        raise HTTPException(503, message_erreur(e)) from e
 
 
 @app.post("/demandes/{demande_id}/decision", response_model=Reponse)

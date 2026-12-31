@@ -8,6 +8,7 @@ authors = [
 ]
 requires-python = ">=3.12"
 dependencies = [
+    "aiogram>=3.34.0",
     "ddgs>=9.16.1",
     "fastapi>=0.115",
     "langchain>=1.5.2",
@@ -43,4 +44,5 @@ build-backend = "uv_build"
 [dependency-groups]
 dev = [
     "langgraph-cli[inmem]>=0.5.0",
+    "pytest>=9.2.0",
 ]

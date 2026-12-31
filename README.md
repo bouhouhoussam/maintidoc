@@ -275,6 +275,57 @@ LangGraph Studio, inspector MCP et n8n :
   disparaissent au redémarrage du serveur ; les demandes en attente, à celui de l'interface.
 - **Identités simulées** : le choix alice / bob remplace une vraie connexion.
 
-## Suite du projet
+## Étape 4 : bot Telegram
 
-Clients web / Telegram / Discord, sécurité, déploiement.
+- [x] Bot Telegram (aiogram) relié à l'API FastAPI
+- [x] Questions, photos, historique, tickets, approbation et annulation
+- [x] Comptes Telegram reliés à des utilisateurs autorisés, droits vérifiés côté serveur
+- [x] Tests automatiques du bot et de l'API (`uv run pytest tests`)
+- [ ] Démonstration avec un vrai compte Telegram
+- [ ] Docker Compose complet
+- [ ] Évaluation sur environ 150 scénarios
+
+| Commande | Fonction |
+|---|---|
+| `/start` | Commencer |
+| `/ask <question>` ou texte libre | Question documentaire, réponse avec sources |
+| photo avec légende (`/analyze` rappelle comment faire) | Description de la photo, puis réponse documentaire |
+| `/history POMPE-01`, `/tickets POMPE-01` | Historique, tickets ouverts |
+| `/create_ticket POMPE-01 <problème>` | Préparer un brouillon |
+| boutons, `/approve`, `/cancel` | Corriger la priorité, approuver le contenu affiché, annuler |
+
+### Installer le bot
+
+1. Dans Telegram, écrire `/newbot` à **@BotFather** et choisir un nom.
+2. Ajouter deux lignes dans `.env`, sans jamais publier ce fichier :
+
+   ```
+   TELEGRAM_BOT_TOKEN=le_token_donne_par_BotFather
+   TELEGRAM_COMPTES=
+   ```
+
+3. Lancer Docker Desktop, Ollama, `docker compose up -d`, puis un terminal par ligne :
+
+   ```powershell
+   uv run python -m maintidoc.mcp_server
+   uv run python -m maintidoc.mcp_maintenance
+   uv run python -m maintidoc.api
+   uv run python -m maintidoc.bot_telegram
+   ```
+
+4. Écrire `/start` au bot : il refuse l'accès et affiche l'identifiant du compte. Le mettre dans `.env`
+   (`TELEGRAM_COMPTES=123456789:alice`), puis relancer le bot.
+
+### Sécurité
+
+- Un compte absent de la liste est refusé, et le bot ne répond pas dans les groupes.
+- Rien n'est créé sans l'accord de l'auteur de la demande ; un double clic ne crée qu'un ticket.
+- La description de la photo est transmise à part de la question : un texte photographié ne peut ni
+  déclencher un ticket, ni choisir l'équipement. Les métadonnées de la photo (GPS) sont retirées.
+
+### Limites
+
+- Le modèle de vision (`qwen2.5vl:3b`) peut mal décrire une photo, et un texte trompeur sur l'image peut
+  orienter la recherche documentaire. La description est donc affichée « à vérifier ».
+- Les demandes en attente sont en mémoire : elles sont perdues si le bot ou l'API redémarre.
+- Les messages passent par les serveurs de Telegram ; les modèles, eux, restent locaux.
