@@ -281,7 +281,7 @@ LangGraph Studio, inspector MCP et n8n :
 - [x] Questions, photos, historique, tickets, approbation et annulation
 - [x] Comptes Telegram reliés à des utilisateurs autorisés, droits vérifiés côté serveur
 - [x] Tests automatiques du bot et de l'API (`uv run pytest tests`)
-- [ ] Démonstration avec un vrai compte Telegram
+- [x] Démonstration avec un vrai compte Telegram
 - [ ] Docker Compose complet
 - [ ] Évaluation sur environ 150 scénarios
 
@@ -293,6 +293,20 @@ LangGraph Studio, inspector MCP et n8n :
 | `/history POMPE-01`, `/tickets POMPE-01` | Historique, tickets ouverts |
 | `/create_ticket POMPE-01 <problème>` | Préparer un brouillon |
 | boutons, `/approve`, `/cancel` | Corriger la priorité, approuver le contenu affiché, annuler |
+
+### Captures du bot
+
+Connexion, historique de la POMPE-01, puis réponse avec ses sources :
+
+![Bot Telegram : historique et question](docs/telegram_question.png)
+
+Photo analysée, puis réponse avec sa source (image de test fabriquée : `data/photo_test_pompe.png`) :
+
+![Bot Telegram : photo](docs/telegram_photo.png)
+
+Ticket créé seulement après l'approbation du technicien :
+
+![Bot Telegram : ticket approuvé](docs/telegram_ticket.png)
 
 ### Installer le bot
 

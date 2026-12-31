@@ -53,7 +53,7 @@ https://github.com/bouhouhoussam/maintidoc. Dossier local : `C:\Users\bouho\Desk
 
 ## Ce qu'il reste à faire
 
-- Étape 4 : démonstration avec un vrai compte Telegram, Docker Compose complet, environ 150 scénarios.
+- Étape 4 : Docker Compose complet, environ 150 scénarios.
 - Optionnel : ajouter le graphe de l'orchestrateur dans `langgraph.json` pour LangGraph Studio.
 
 ## Contraintes du prof (feuille de route, Étape 3)

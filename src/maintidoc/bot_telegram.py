@@ -12,6 +12,7 @@ from aiogram import Bot, Dispatcher, F
 from aiogram.filters import Command, CommandObject, CommandStart
 from aiogram.types import BotCommand, CallbackQuery, InlineKeyboardButton, InlineKeyboardMarkup, Message
 from aiogram.utils.chat_action import ChatActionSender
+from aiogram.utils.token import TokenValidationError, validate_token
 from dotenv import load_dotenv
 
 from maintidoc.identites import JETONS
@@ -244,6 +245,11 @@ async def principal():
     jeton = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
     if not jeton:
         raise SystemExit("TELEGRAM_BOT_TOKEN manque dans .env : crée le bot avec @BotFather (voir le README).")
+    try:
+        validate_token(jeton)
+    except TokenValidationError:
+        raise SystemExit("TELEGRAM_BOT_TOKEN est mal recopié dans .env. Il ressemble à 123456789:ABC... : "
+                         "colle-le en entier, sans espace ni guillemets, puis enregistre.") from None
     comptes = lire_comptes(os.getenv("TELEGRAM_COMPTES", ""))
     if not comptes:
         print("Aucun compte autorisé : écris /start au bot, puis mets ton identifiant dans TELEGRAM_COMPTES.")

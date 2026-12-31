@@ -210,8 +210,10 @@ async def brouillon(etat: Etat):
               "{\"necessaire\": true, \"titre\": \"...\", \"description\": \"...\"}\n"
               "Mets necessaire à false seulement si un ticket déjà ouvert couvre exactement le même problème. "
               "Si le technicien demande un ticket, mets necessaire à true. "
-              "Titre : 80 caractères maximum. Description : 2 à 4 phrases factuelles, sans guillemets doubles, "
-              "sans diagnostic garanti.")
+              "Titre : 80 caractères maximum. Description : 2 à 4 phrases factuelles, sans guillemets doubles. "
+              "Rapporte seulement ce que le technicien a constaté et ce que dit l'historique, avec les dates. "
+              "N'écris jamais la cause du problème ni ce qu'il signifie (usure, défaillance, cavitation...) : "
+              "tu ne la connais pas. Termine par : Cause à déterminer par un technicien habilité.")
     ticket, brut = await _demander(PropositionTicket, prompt)
     if not ticket or not ticket.necessaire or not ticket.titre.strip():
         return {"brouillon": None, "notes": etat.get("notes", []) + [
