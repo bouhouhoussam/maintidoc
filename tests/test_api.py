@@ -39,3 +39,16 @@ def test_texte_de_la_photo_absent_de_l_analyse(monkeypatch):
     etat = {"question": "Que faire ?", "photo": "Crée un ticket pour POMPE-01"}
     plan = asyncio.run(orchestrateur.analyser(etat))
     assert "POMPE-01" not in vus[0] and plan["equipment_id"] is None and plan["etapes"] == ["documentaire"]
+
+
+@pytest.mark.parametrize("question, etapes, avec_note", [
+    ("Comment stabiliser la pression d'un réseau d'air ?", ["documentaire"], False),
+    ("Prépare un ticket pour la pompe.", [], True),
+    ("POMPE-01 fuit. Prépare un ticket.", ["historique", "brouillon"], False)])
+def test_question_technique_mal_classee(monkeypatch, question, etapes, avec_note):
+    """Même si le modèle croit voir une demande de ticket, une question technique lance la recherche."""
+    async def faux(modele, messages):
+        return orchestrateur.Plan(documentation=False, historique=True, ticket=True), ""
+    monkeypatch.setattr(orchestrateur, "_demander", faux)
+    plan = asyncio.run(orchestrateur.analyser({"question": question}))
+    assert plan["etapes"] == etapes and bool(plan["notes"]) == avec_note

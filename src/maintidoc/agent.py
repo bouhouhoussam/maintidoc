@@ -7,7 +7,6 @@ from langchain_core.messages import AIMessage, HumanMessage, ToolMessage
 from langchain_ollama import ChatOllama
 from langgraph.checkpoint.memory import InMemorySaver
 
-from maintidoc.clip_images import chercher_images
 from maintidoc.indexation import charger_index
 
 SYSTEME = (
@@ -36,6 +35,7 @@ def rechercher_documents(question: str) -> str:
 def rechercher_images(description: str) -> str:
     """Cherche dans le document les images (figures, schémas) qui correspondent à la description
     (en anglais, courte). Retourne la page et le fichier de chaque image trouvée."""
+    from maintidoc.clip_images import chercher_images       # CLIP et torch : chargés seulement si besoin
     return "\n".join(
         f"image page {page} (similarité CLIP {sim:.2f}) : {Path(chemin).name}"
         for sim, page, chemin in chercher_images(description, k=2))

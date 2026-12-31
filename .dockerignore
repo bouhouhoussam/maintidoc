@@ -1,0 +1,7 @@
+# seulement ce dont l'image a besoin : ni .env, ni PDF, ni modèles
+*
+!pyproject.toml
+!uv.lock
+!README.md
+!src
+**/__pycache__

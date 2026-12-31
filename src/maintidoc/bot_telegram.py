@@ -15,10 +15,10 @@ from aiogram.utils.chat_action import ChatActionSender
 from aiogram.utils.token import TokenValidationError, validate_token
 from dotenv import load_dotenv
 
+from maintidoc.config import URL_API
 from maintidoc.identites import JETONS
 from maintidoc.tri import PRIORITES, description_finale
 
-URL_API = "http://127.0.0.1:8000"
 AIDE = """Écris ta question, ou envoie une photo avec une légende.
 
 /ask <question> : question documentaire

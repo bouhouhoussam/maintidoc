@@ -5,6 +5,7 @@ from llama_index.core.node_parser import SentenceSplitter
 from llama_index.embeddings.ollama import OllamaEmbedding
 from llama_index.vector_stores.postgres import PGVectorStore
 
+from maintidoc.config import DB_HOTE, DB_PORT, URL_BASE, URL_OLLAMA
 from maintidoc.extraction import DATA, extraire
 
 TABLE = "chunks_texte"          # LlamaIndex la préfixe par "data_"
@@ -12,13 +13,13 @@ EMBED_DIM = 768                 # dimension de nomic-embed-text
 
 embed_model = OllamaEmbedding(
     model_name="nomic-embed-text",
-    base_url="http://127.0.0.1:11434",
+    base_url=URL_OLLAMA,
 )
 
 
 def get_vector_store() -> PGVectorStore:
     return PGVectorStore.from_params(
-        database="maintidoc", host="127.0.0.1", port=5433,
+        database="maintidoc", host=DB_HOTE, port=DB_PORT,
         user="maintidoc", password="maintidoc",
         table_name=TABLE, embed_dim=EMBED_DIM,
     )
@@ -26,7 +27,7 @@ def get_vector_store() -> PGVectorStore:
 
 def reset_table():
     """Repart de zéro pour éviter les doublons si on relance."""
-    with psycopg.connect("postgresql://maintidoc:maintidoc@127.0.0.1:5433/maintidoc") as conn:
+    with psycopg.connect(URL_BASE) as conn:
         conn.execute(f"DROP TABLE IF EXISTS data_{TABLE}")
 
 

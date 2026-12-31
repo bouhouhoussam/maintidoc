@@ -6,6 +6,8 @@ from langchain_ollama import ChatOllama
 from PIL import Image
 from pydantic import BaseModel, Field
 
+from maintidoc.config import URL_OLLAMA
+
 MODELE_VISION = "qwen2.5vl:3b"
 CONSIGNE = ("Décris cette photo en français, en 1 ou 2 phrases courtes : quel équipement on voit, puis les voyants, "
             "les valeurs affichées et les défauts réellement visibles. Ne parle pas de ce qui n'est pas visible. "
@@ -36,7 +38,7 @@ def preparer(contenu: bytes) -> str:
 
 async def decrire(contenu: bytes) -> DescriptionPhoto:
     image = preparer(contenu)
-    llm = ChatOllama(model=MODELE_VISION, base_url="http://127.0.0.1:11434", temperature=0, num_ctx=4096,
+    llm = ChatOllama(model=MODELE_VISION, base_url=URL_OLLAMA, temperature=0, num_ctx=4096,
                      num_predict=400, format=DescriptionPhoto.model_json_schema())
     rep = await llm.ainvoke([("human", [{"type": "text", "text": CONSIGNE},
                                         {"type": "image_url", "image_url": f"data:image/jpeg;base64,{image}"}])])

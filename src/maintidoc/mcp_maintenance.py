@@ -4,8 +4,9 @@ import json
 from mcp.server.fastmcp import Context, FastMCP
 
 from maintidoc.approbation import empreinte, verifier
+from maintidoc.config import HOTE
 
-mcp = FastMCP("MaintiDoc-Maintenance", host="127.0.0.1", port=8002)    # http://127.0.0.1:8002/mcp
+mcp = FastMCP("MaintiDoc-Maintenance", host=HOTE, port=8002)    # http://127.0.0.1:8002/mcp
 
 # ---------- données simulées ----------
 # Authentification : le client envoie l'en-tête  Authorization: Bearer <jeton>

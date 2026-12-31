@@ -1,3 +1,21 @@
+# docker compose up -d                           : la base seule (développement)
+# docker compose --profile app up -d --build     : toute l'application, avec l'interface web
+# docker compose --profile telegram up -d        : l'application et le bot Telegram
+x-app: &app
+  image: maintidoc:1.0
+  build: .
+  restart: unless-stopped
+  extra_hosts: ["host.docker.internal:host-gateway"]
+
+x-env: &env
+  MAINTIDOC_HOTE: 0.0.0.0
+  OLLAMA_URL: http://host.docker.internal:11434
+  DB_HOST: db
+  DB_PORT: "5432"
+  MCP_DOCS_URL: http://mcp-docs:8001/mcp
+  MCP_MAINTENANCE_URL: http://mcp-maintenance:8002/mcp
+  API_URL: http://api:8000
+
 services:
   db:
     image: pgvector/pgvector:pg16
@@ -10,6 +28,59 @@ services:
       - "5433:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
+
+  mcp-docs:
+    <<: *app
+    profiles: [app, telegram]
+    command: python -m maintidoc.mcp_server
+    environment: *env
+    depends_on: [db]
+
+  mcp-maintenance:
+    <<: *app
+    profiles: [app, telegram]
+    command: python -m maintidoc.mcp_maintenance
+    environment:
+      <<: *env
+      APPROVAL_SECRET: ${APPROVAL_SECRET:-}
+
+  api:
+    <<: *app
+    profiles: [app, telegram]
+    command: python -m maintidoc.api
+    environment:
+      <<: *env
+      APPROVAL_SECRET: ${APPROVAL_SECRET:-}
+    ports: ["127.0.0.1:8000:8000"]
+    depends_on: [mcp-docs, mcp-maintenance]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
+      interval: 10s
+      start_period: 40s
+
+  interface:
+    <<: *app
+    profiles: [app]
+    command: >-
+      streamlit run src/maintidoc/app_orchestrateur.py --server.headless true --server.address 0.0.0.0
+      --server.port 8501 --browser.gatherUsageStats false
+    environment:
+      <<: *env
+      APPROVAL_SECRET: ${APPROVAL_SECRET:-}
+    ports: ["127.0.0.1:8501:8501"]
+    depends_on: [mcp-docs, mcp-maintenance]
+
+  bot:
+    <<: *app
+    profiles: [telegram]
+    command: python -m maintidoc.bot_telegram
+    environment:
+      <<: *env
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
+      TELEGRAM_COMPTES: ${TELEGRAM_COMPTES:-}
+    depends_on:
+      api:
+        condition: service_healthy
 
 volumes:
   pgdata:

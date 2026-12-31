@@ -12,6 +12,7 @@ from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.types import Command
 from pydantic import BaseModel, Field, ValidationError
 
+from maintidoc.config import HOTE
 from maintidoc.identites import utilisateur_du_jeton
 from maintidoc.orchestrateur import AVERTISSEMENT, _outils_maintenance, _texte_outil, creer_graphe, message_erreur
 from maintidoc.photo import DescriptionPhoto, decrire
@@ -154,4 +155,4 @@ async def tickets_ouverts(equipement: str, utilisateur: Utilisateur) -> list[dic
 
 if __name__ == "__main__":
     import uvicorn
-    uvicorn.run(app, host="127.0.0.1", port=8000)
+    uvicorn.run(app, host=HOTE, port=8000)

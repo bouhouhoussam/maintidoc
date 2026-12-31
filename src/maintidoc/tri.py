@@ -5,6 +5,8 @@ from typing import Literal
 from langchain_ollama import ChatOllama
 from pydantic import BaseModel
 
+from maintidoc.config import URL_OLLAMA
+
 MODELE = "maintidoc-tri"        # créé par finetuning/exporter_ollama.py, avec sa consigne système
 CATEGORIES = ["fuite", "vibration_bruit", "surchauffe", "pression_debit", "electrique",
               "lubrification", "filtration", "autre"]
@@ -27,7 +29,7 @@ def signalement(question: str) -> str:
 
 async def classer(question: str) -> Classement | None:
     """Propose un classement. Retourne None si le modèle est absent ou si sa réponse est invalide."""
-    llm = ChatOllama(model=MODELE, base_url="http://127.0.0.1:11434", temperature=0, num_ctx=1024,
+    llm = ChatOllama(model=MODELE, base_url=URL_OLLAMA, temperature=0, num_ctx=1024,
                      num_gpu=0, num_predict=64)     # petit modèle : le processeur suffit
     try:
         c = Classement.model_validate_json((await llm.ainvoke(signalement(question))).content)

@@ -13,11 +13,9 @@ from langgraph.types import Command, interrupt
 from pydantic import BaseModel, Field, ValidationError
 
 from maintidoc.approbation import signer
+from maintidoc.config import URL_DOCS, URL_MAINTENANCE, URL_OLLAMA
 from maintidoc.identites import JETONS
 from maintidoc.tri import Classement, classer, description_finale
-
-URL_DOCS = "http://127.0.0.1:8001/mcp"           # serveur MCP documentaire (mcp_server.py)
-URL_MAINTENANCE = "http://127.0.0.1:8002/mcp"    # serveur MCP de maintenance (mcp_maintenance.py)
 
 PAS_TROUVE = "Les documents ne contiennent pas cette information."
 AVERTISSEMENT = ("Aide documentaire, pas un diagnostic : à vérifier dans les documents cités "
@@ -85,8 +83,8 @@ async def _demander(modele: type[BaseModel], messages):
     """Interroge le LLM en imposant le schéma JSON. Retourne (objet ou None, sortie brute).
 
     Le schéma empêche aussi qwen3 d'écrire son raisonnement, qui prenait presque tout le temps de réponse."""
-    llm = ChatOllama(model="qwen3:4b", base_url="http://127.0.0.1:11434", temperature=0, reasoning=False,
-                     num_ctx=8192, num_predict=1024, format=modele.model_json_schema())
+    llm = ChatOllama(model="qwen3:4b", base_url=URL_OLLAMA, temperature=0, reasoning=False,
+                     num_ctx=8192, num_predict=1800, format=modele.model_json_schema())
     brut = _sans_reflexion((await llm.ainvoke(messages)).content)
     try:
         return modele.model_validate_json(brut), brut
@@ -142,11 +140,11 @@ async def analyser(etat: Etat):
     if plan.historique or plan.ticket:
         if equipement:
             etapes.append("historique")
-        else:
+        elif re.search(r"ticket|historique|intervention", question, re.IGNORECASE):
             notes.append("Précise l'équipement (ex. POMPE-01) pour consulter l'historique ou préparer un ticket.")
     if plan.ticket and equipement:
         etapes.append("brouillon")
-    if not etapes and not notes:
+    if not etapes and not notes:            # le modèle a cru voir une demande d'historique : on cherche quand même
         etapes = ["documentaire"]
     return {"equipment_id": equipement, "etapes": etapes, "notes": notes}
 

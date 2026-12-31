@@ -9,6 +9,7 @@ from llama_index.core.vector_stores import FilterOperator, MetadataFilter, Metad
 from llama_index.embeddings.ollama import OllamaEmbedding
 from llama_index.vector_stores.postgres import PGVectorStore
 
+from maintidoc.config import DB_HOTE, DB_PORT, URL_OLLAMA
 from maintidoc.corpus import charger_catalogue, chemin
 from maintidoc.db import DATABASE_URL
 
@@ -18,13 +19,13 @@ EMBED_DIM = 1024                # dimension de bge-m3 (multilingue : question fr
 # Droits documentaires (identités simulées, comme dans mcp_maintenance.py)
 DROITS = {"alice": ["pompes", "compresseurs"], "bob": ["compresseurs"]}
 
-embed_model = OllamaEmbedding(model_name="bge-m3", base_url="http://127.0.0.1:11434",
+embed_model = OllamaEmbedding(model_name="bge-m3", base_url=URL_OLLAMA,
                               embed_batch_size=16)
 
 
 def _vector_store() -> PGVectorStore:
     return PGVectorStore.from_params(
-        database="maintidoc", host="127.0.0.1", port=5433,
+        database="maintidoc", host=DB_HOTE, port=DB_PORT,
         user="maintidoc", password="maintidoc",
         table_name=TABLE, embed_dim=EMBED_DIM)
 

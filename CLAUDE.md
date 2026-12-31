@@ -41,6 +41,8 @@ https://github.com/bouhouhoussam/maintidoc. Dossier local : `C:\Users\bouho\Desk
 | `app_orchestrateur.py` | 2.6 : interface Streamlit de l'orchestrateur (approbation ou annulation du brouillon exact) |
 | `tri.py` | TP 6 : classement du ticket par le modèle fine-tuné `maintidoc-tri` (Ollama) |
 | `api.py` | API FastAPI (port 8000) : questions, photos, décision, historique, tickets |
+| `config.py` | Adresses des services, remplacées par des variables dans Docker |
+| `scenarios.py`, `evaluer_scenarios.py`, `rapport_scenarios.py` | Étape 4 : évaluation sur 150 scénarios |
 | `photo.py` | Étape 4 : description d'une photo (`qwen2.5vl:3b`) |
 | `bot_telegram.py` | Étape 4 : bot Telegram (aiogram), client de l'API ; `TELEGRAM_BOT_TOKEN` et `TELEGRAM_COMPTES` dans `.env` |
 | `orchestrateur.py` | 2.5b : orchestrateur LangGraph : analyser, documentaire (MCP docs), historique (MCP maintenance), brouillon de ticket, **approbation humaine (`interrupt`)**, création du ticket, réponse |
@@ -53,7 +55,7 @@ https://github.com/bouhouhoussam/maintidoc. Dossier local : `C:\Users\bouho\Desk
 
 ## Ce qu'il reste à faire
 
-- Étape 4 : Docker Compose complet, environ 150 scénarios.
+- À confirmer avec le prof : le reranker de l'étape 2 (feuille de route) est-il remplacé par le fine-tuning du TP 6 ?
 - Optionnel : ajouter le graphe de l'orchestrateur dans `langgraph.json` pour LangGraph Studio.
 
 ## Contraintes du prof (feuille de route, Étape 3)

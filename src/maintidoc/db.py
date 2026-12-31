@@ -3,12 +3,11 @@ import os
 import psycopg
 from dotenv import load_dotenv
 
+from maintidoc.config import URL_BASE
+
 load_dotenv()
 
-DATABASE_URL = os.getenv(
-    "DATABASE_URL",
-    "postgresql://maintidoc:maintidoc@localhost:5433/maintidoc",
-)
+DATABASE_URL = os.getenv("DATABASE_URL", URL_BASE)
 
 
 def connexion() -> psycopg.Connection:

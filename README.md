@@ -282,8 +282,9 @@ LangGraph Studio, inspector MCP et n8n :
 - [x] Comptes Telegram reliés à des utilisateurs autorisés, droits vérifiés côté serveur
 - [x] Tests automatiques du bot et de l'API (`uv run pytest tests`)
 - [x] Démonstration avec un vrai compte Telegram
-- [ ] Docker Compose complet
-- [ ] Évaluation sur environ 150 scénarios
+- [x] Docker Compose complet (`Dockerfile`, `docker-compose.yml`)
+- [x] Évaluation sur 150 scénarios : **143/150** réussis, dont 100 % des 65 tests d'accès, d'injection et d'approbation
+  ([rapport](docs/rapport_evaluation.md))
 
 | Commande | Fonction |
 |---|---|
@@ -329,6 +330,26 @@ Ticket créé seulement après l'approbation du technicien :
 
 4. Écrire `/start` au bot : il refuse l'accès et affiche l'identifiant du compte. Le mettre dans `.env`
    (`TELEGRAM_COMPTES=123456789:alice`), puis relancer le bot.
+
+### Tout lancer avec Docker
+
+Il faut Docker Desktop, Ollama avec ses modèles (`qwen3:4b`, `bge-m3`, `qwen2.5vl:3b`, et `maintidoc-tri` créé par
+`finetuning/exporter_ollama.py`), le corpus indexé et le fichier `.env`.
+
+```powershell
+docker compose --profile app up -d --build                    # API et interface web
+docker compose --profile app --profile telegram up -d         # avec le bot Telegram en plus
+docker compose --profile app --profile telegram down          # tout arrêter (la base est conservée)
+```
+
+Interface : http://127.0.0.1:8501. API : http://127.0.0.1:8000/docs. `docker compose up -d` seul lance uniquement la base.
+
+- Une seule image pour les cinq services ; les versions des bibliothèques sont figées par `uv.lock`.
+- Les serveurs MCP ne sont pas accessibles depuis l'extérieur de Docker ; l'API et l'interface, seulement depuis ce PC.
+- `.env` n'est pas copié dans l'image, et chaque service ne reçoit que les secrets dont il a besoin.
+- Les modèles restent dans Ollama, sur le PC, pour utiliser la carte graphique.
+- Un seul bot à la fois : arrêter celui du terminal avant de lancer celui de Docker.
+- L'image ne contient ni torch ni CLIP : la recherche d'images de l'étape 1 fonctionne seulement hors Docker.
 
 ### Sécurité
 

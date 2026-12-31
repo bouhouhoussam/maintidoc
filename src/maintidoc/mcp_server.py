@@ -5,6 +5,7 @@ from mcp.server.fastmcp import Context, FastMCP
 from mcp.server.transport_security import TransportSecuritySettings
 
 from maintidoc.agent import rechercher_documents as _docs, rechercher_images as _images
+from maintidoc.config import HOTE
 from maintidoc.identites import utilisateur_du_jeton
 from maintidoc.indexation_corpus import rechercher
 
@@ -12,11 +13,11 @@ from maintidoc.indexation_corpus import rechercher
 # on autorise ce nom d'hôte en plus de localhost (sinon le serveur répond 421 Invalid Host header)
 securite = TransportSecuritySettings(
     enable_dns_rebinding_protection=True,
-    allowed_hosts=["127.0.0.1:*", "localhost:*", "[::1]:*", "host.docker.internal:*"],
+    allowed_hosts=["127.0.0.1:*", "localhost:*", "[::1]:*", "host.docker.internal:*", "mcp-docs:*"],
     allowed_origins=["http://127.0.0.1:*", "http://localhost:*", "http://host.docker.internal:*"],
 )
 
-mcp = FastMCP("MaintiDoc", host="127.0.0.1", port=8001, transport_security=securite)
+mcp = FastMCP("MaintiDoc", host=HOTE, port=8001, transport_security=securite)
 
 
 @mcp.tool()
